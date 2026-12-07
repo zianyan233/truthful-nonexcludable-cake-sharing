@@ -23,9 +23,9 @@ Here the welfare ratios use the instance-optimal sum and minimum of the raw util
 | --- | --- |
 | [`paper/`](paper/) | [Preprint](paper/main.tex) and [bibliography](paper/references.bib). |
 | [`lean/`](lean/) | [Historical baseline](lean/MO386375.lean) and [formal proofs of T3 and the T4 upper bound](lean/CakeSharingTheorems.lean). |
-| [`notes/`](notes/) | Proofs for [T1](notes/t1_algorithm_and_proof.md), [restricted T2 and GSP](notes/t2_nplayer_proof.md), and [T3 and T4](notes/t3_t4_theory.md). |
+| [`notes/`](notes/) | Proofs for [T1](notes/t1_algorithm_and_proof.md), [restricted T2 and GSP](notes/t2_nplayer_proof.md), [T3 and T4](notes/t3_t4_theory.md), and [unrestricted T2 obstructions](notes/t2_unrestricted/t2_final_report.md). |
 | [`scripts/`](scripts/) | Standard-library Python reference implementation and exact-arithmetic checks. |
-| [`docs/mo_386375_draft.md`](docs/mo_386375_draft.md) | MathOverflow answer draft for review. |
+| [`docs/mo_386375_draft.md`](docs/mo_386375_draft.md) | MathOverflow 386375 answer. |
 
 ## Reproduce the checks
 

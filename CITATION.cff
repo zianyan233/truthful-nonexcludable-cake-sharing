@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or cite the preprint, please cite it using these metadata."
+title: "Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+repository-code: "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing"
+license: MIT
+date-released: 2026-12-07
