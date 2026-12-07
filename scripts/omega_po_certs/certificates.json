@@ -1,0 +1,142 @@
+[
+  {
+    "weights": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "cap": 2,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      2847,
+      8595
+    ],
+    "steps": 32,
+    "proof": "k4-one.lrat.gz",
+    "sha256": "f7eaabaae4519c5a2fafe6cf57f296c20544e04836621cd858c45070ef4bca1d",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cap": 3,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      17624,
+      70670
+    ],
+    "steps": 1906,
+    "proof": "k5-one.lrat.gz",
+    "sha256": "0227aff87ff112f427bc5e5462e157f705ddbb28118211e1060d42d84a61120d",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "cap": 3,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      105502,
+      553877
+    ],
+    "steps": 1811,
+    "proof": "k6-one.lrat.gz",
+    "sha256": "48fe3573c7a8b54927fba584c1c89754572651c028172eee5927c275f5f16d90",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "cap": 3,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      3167,
+      9394
+    ],
+    "steps": 1,
+    "proof": "w2211-one.lrat.gz",
+    "sha256": "b8d1b30c194d9042b64be341a9ad3edbd5c9ce4e80f6b1e01e6f55dba7e2aef2",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "cap": 5,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      19748,
+      77659
+    ],
+    "steps": 2,
+    "proof": "w22211-one.lrat.gz",
+    "sha256": "3775fed2e5fad27c5e49fd174f13cce76613c76d25f7b8303a6bca6bc47c2131",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      3,
+      2,
+      2,
+      1,
+      1
+    ],
+    "cap": 5,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      20530,
+      79533
+    ],
+    "steps": 1,
+    "proof": "w32211-one.lrat.gz",
+    "sha256": "65dfe47a51735509cee26cb412b543e0f735041846d52fff0fe092d160270d6b",
+    "one_sided": true
+  },
+  {
+    "weights": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "cap": 6,
+    "symmetry": false,
+    "strict": false,
+    "cnf": [
+      117331,
+      608758
+    ],
+    "steps": 37,
+    "proof": "w222211-one.lrat.gz",
+    "sha256": "e9711327e128d517b15bfb6c00b6ba2cfe716f8c0fefb9ddb8772219621a3725",
+    "one_sided": true
+  }
+]

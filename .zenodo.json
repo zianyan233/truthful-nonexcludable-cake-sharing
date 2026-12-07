@@ -1,0 +1,34 @@
+{
+  "title": "Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "Preprint and full reproducibility artifact archive (Lean 4 formalizations, exact Fraction/RUP/LRAT/Farkas verification suites, and notes). Resolves MathOverflow 386375 affirmatively in polynomial bit time for rational inputs, resolves the two-agent question in Section 7 of Bei-Lu-Suksompong (arXiv:2112.05632 / SCW 2025 Theorem 6.2) via a full 2x2 separation (position obliviousness forces zero normalized egalitarian ratio even without Pareto optimality; dropping position obliviousness yields a Pareto-optimal truthful scan with ratio 1/2 for budgets >= 2/3), and proves without Pareto optimality that an anonymous seven-fiber rule keeping at most six fibers achieves exact normalized egalitarian ratio 2/3 on [6/7, 1) (plus 1/6 at budget 3/7). Includes k_max(2)=3 via the Restriction Lemma, arbitrary-rule whole-fiber vs divisible-fiber separations below 2/3, upgraded n>=3 measurable fiber-local barriers, an explicit single-interval n>=3 matching-rank rule at every strict budget, strict-truthfulness impossibility below budget 1, and utilitarian/egalitarian welfare bounds.\n\nDual License Notice: Manuscript text and PDF (paper/) are Copyright (c) 2026 Yuanhongde Wang under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Code, Lean 4 proofs, scripts, and certificates are Copyright (c) 2026 Yuanhongde Wang under the MIT License.",
+  "keywords": [
+    "algorithmic game theory",
+    "cake sharing",
+    "fair division",
+    "mechanism design",
+    "truthfulness",
+    "Pareto optimality",
+    "position obliviousness",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code, Lean 4 formalizations, Python verifiers, and SAT/RUP/LRAT/Farkas certificates are licensed under MIT (root LICENSE). Manuscript source and compiled PDF (paper/) are Copyright (c) 2026 Yuanhongde Wang under CC BY 4.0 (paper/LICENSE)."
+}

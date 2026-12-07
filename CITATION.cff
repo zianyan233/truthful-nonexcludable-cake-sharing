@@ -1,13 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software or cite the preprint, please cite it using these metadata."
 title: "Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation"
-version: "1.0"
+version: "2.0.0"
 authors:
   - family-names: Wang
     given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 repository-code: "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing"
-url: "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/releases/tag/v1.0"
-license: MIT
+url: "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/releases/tag/v2.0"
+license:
+  - MIT
+  - CC-BY-4.0
 date-released: 2026-12-07
 keywords:
   - algorithmic game theory
@@ -16,3 +19,13 @@ keywords:
   - mechanism design
   - Lean 4
   - formal verification
+preferred-citation:
+  type: generic
+  title: "Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/releases/tag/v2.0"

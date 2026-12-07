@@ -1,0 +1,87 @@
+[
+  {
+    "case": "7:3",
+    "mode": "cyclic",
+    "file": "cyclic-7-3.rup"
+  },
+  {
+    "case": "7:3",
+    "mode": "anonymous-cyclic",
+    "file": "anonymous-cyclic-7-3.rup"
+  },
+  {
+    "case": "7:3",
+    "mode": "dihedral",
+    "file": "dihedral-7-3.rup"
+  },
+  {
+    "case": "7:3",
+    "mode": "anonymous-dihedral",
+    "file": "anonymous-dihedral-7-3.rup"
+  },
+  {
+    "case": "9:4",
+    "mode": "cyclic",
+    "file": "cyclic-9-4.rup"
+  },
+  {
+    "case": "9:4",
+    "mode": "anonymous-cyclic",
+    "file": "anonymous-cyclic-9-4.rup"
+  },
+  {
+    "case": "9:4",
+    "mode": "dihedral",
+    "file": "dihedral-9-4.rup"
+  },
+  {
+    "case": "9:4",
+    "mode": "anonymous-dihedral",
+    "file": "anonymous-dihedral-9-4.rup"
+  },
+  {
+    "case": "8:3",
+    "mode": "cyclic",
+    "file": "cyclic-8-3.rup"
+  },
+  {
+    "case": "8:3",
+    "mode": "anonymous-cyclic",
+    "file": "anonymous-cyclic-8-3.rup"
+  },
+  {
+    "case": "8:3",
+    "mode": "dihedral",
+    "file": "dihedral-8-3.rup"
+  },
+  {
+    "case": "8:3",
+    "mode": "anonymous-dihedral",
+    "file": "anonymous-dihedral-8-3.rup"
+  },
+  {
+    "case": "11:5",
+    "mode": "cyclic",
+    "file": "cyclic-11-5.rup"
+  },
+  {
+    "case": "11:5",
+    "mode": "anonymous-cyclic",
+    "file": "anonymous-cyclic-11-5.rup"
+  },
+  {
+    "case": "11:5",
+    "mode": "dihedral",
+    "file": "dihedral-11-5.rup"
+  },
+  {
+    "case": "11:5",
+    "mode": "anonymous-dihedral",
+    "file": "anonymous-dihedral-11-5.rup"
+  },
+  {
+    "case": "2,2,2,2,2,2,1:6",
+    "mode": "anonymous",
+    "file": "weighted-anonymous.lrat.gz"
+  }
+]
