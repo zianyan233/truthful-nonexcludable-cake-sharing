@@ -1,8 +1,6 @@
 # Non-Excludable Truthful Cake Sharing
 
-<!-- ZENODO_DOI_BADGE_PLACEHOLDER: replace after Zenodo Release mints DOI, e.g.:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24920768.svg)](https://doi.org/10.5281/zenodo.24920768)
 
 **Author:** Yuanhongde Wang (王袁宏德) · ORCID: [`0009-0002-0915-1481`](https://orcid.org/0009-0002-0915-1481)
 
@@ -179,6 +177,6 @@ pdflatex -halt-on-error main.tex
 - **Code, Lean 4 formalizations, scripts, and certificates:** Licensed under the [MIT License](LICENSE) (© 2026 Yuanhongde Wang).
 - **Preprint manuscript and compiled PDF (`paper/`):** © 2026 Yuanhongde Wang, licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](paper/LICENSE) (`https://creativecommons.org/licenses/by/4.0/`). Any redistribution or adaptation of the manuscript must preserve attribution to the author (`Yuanhongde Wang`, ORCID `0009-0002-0915-1481`).
 
-Cite Yuanhongde Wang (王袁宏德, ORCID `0009-0002-0915-1481`), *Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation*, preprint (see [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json)). Cite the archived Open Math Agents proof when referring to the original Lean construction.
+Cite Yuanhongde Wang (王袁宏德, ORCID `0009-0002-0915-1481`), *Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness: Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation*, preprint, DOI: [`10.5281/zenodo.24920768`](https://doi.org/10.5281/zenodo.24920768) (see [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json)). Cite the archived Open Math Agents proof when referring to the original Lean construction.
 
 AI tools assisted the research, implementation, and drafting. The baseline, T3 strict-incentive impossibilities, T4 universal egalitarian upper bound, and the position-oblivious impossibility without Pareto optimality (`position_oblivious_egalitarian_ratio_zero`) have Lean 4 kernel-checked proofs. The other results are presented as mathematical proofs, with exact finite checks and independently replayed refutation certificates for the stated test families.
