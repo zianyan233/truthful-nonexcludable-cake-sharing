@@ -10,26 +10,29 @@
 
 \title{Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness\\
 \large Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation}
-\author{Yuanhongde Wang}
-\date{}
+\author{Yuanhongde Wang\thanks{Source and reproducibility materials: \url{https://github.com/zianyan233/truthful-nonexcludable-cake-sharing}.}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Can two agents truthfully select a public piece of cake of arbitrarily
-small budget while each receives positive utility? We give a deterministic
-anonymous mechanism for every budget in $(0,1)$ and an exact
-polynomial-time implementation for rational input. The construction uses
-a report-independent dyadic tree of windows and a charge on common cake
-outside the windows. Strict dominant-strategy truthfulness is impossible
-at every budget below one. The supremal worst-case utilitarian
-approximation is one, whereas the worst-case egalitarian approximation
-of every deterministic truthful mechanism is bounded away from one at
-each fixed budget. A three-fiber rule guarantees an egalitarian factor
-of $1/2$ above budget $2/3$ and at equality with a weak budget. An
-exact-support extension gives individual truthfulness for agents whose
-true types have no positive-measure overlap with two opponents at once.
+We answer MathOverflow~386375: two agents can truthfully choose a
+public subset of arbitrarily small budget and both receive positive
+utility. A deterministic anonymous dyadic rule implements this in
+polynomial bit time for rational inputs. We also resolve the two-agent
+question raised in Section~7 of Bei--Lu--Suksompong (arXiv:2112.05632)
+after their Theorem~6.2: position obliviousness forces zero normalized
+egalitarian ratio even without Pareto optimality, whereas dropping
+position obliviousness permits a Pareto-optimal truthful rule with exact
+ratio $1/2$ at budgets at least $2/3$. Without a Pareto requirement,
+five- and six-fiber rules give ratios $1/3$ at budget $3/5$ and $1/4$ at
+budget $1/2$, also as guarantees relative to the optimal raw minimum.
+For $n\ge3$, independently checked finite refutations imply a barrier
+for measurable rules local to at most $n+1$ labels per fiber. We also
+prove that strict truthfulness is impossible below budget one and
+separate near-optimal utilitarian welfare from a universal upper bound
+on raw egalitarian approximation.
 \end{abstract}
 
 \section{Introduction and literature context}
@@ -45,25 +48,30 @@ utility available on every positive-length demand. The length of
 common cake outside the windows controls how much exclusive cake
 the rule can select.
 
-Bei, Lu, and Suksompong's Theorem~6.2
-\cite{bei2022,bei2025} rules out a positive uniform normalized
-egalitarian guarantee without blocking when truthfulness, Pareto
-optimality, and position obliviousness are imposed together.
-Position obliviousness makes the utility vector a function of the
-lengths of the exact support cells. Their Definition~4.1 normalizes
-each utility by the agent's total approved length. Here we distinguish
-positivity on each profile from uniform approximation to the
-instance-optimal minimum of the raw utilities. Our constructions
-use fixed spatial priorities and permit budget slack. In particular,
-the three-fiber rule gives a positive normalized guarantee as well
-as an approximation to the instance optimum. Allowing location to
-affect utilities and dispensing with Pareto optimality takes the
-constructions outside the hypotheses of Theorem~6.2.
+Bei, Lu, and Suksompong's Theorem~6.2 \cite{bei2022,bei2025}
+rules out a positive uniform normalized egalitarian guarantee without
+blocking when truthfulness, Pareto optimality, and position obliviousness
+are imposed together. Section~7 of arXiv:2112.05632 asks what happens
+when one or both of the last two conditions are removed. The published
+\emph{Social Choice and Welfare} version discusses the necessity of
+Pareto optimality immediately after Theorem~6.2, in Section~6, and also
+reports an impossibility without position obliviousness for $n\ge6$.
+For two agents we show that Pareto optimality is not needed for the
+impossibility, while position obliviousness is: a truthful Pareto-optimal
+scan reaches a positive ratio for all $\varepsilon\ge2/3$. With neither
+condition imposed, positive guarantees are known down to $1/2$. These
+existence ranges do not establish necessary budget thresholds.
+
+A positive normalized guarantee bounds each agent's utility uniformly
+relative to her own demand length. It is stronger than pointwise
+positivity and distinct from approximation to the instance-optimal
+minimum of the raw utilities. Table~\ref{tab:quadrants} separates the
+hypotheses; Table~\ref{tab:results} summarizes the results.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\begin{tabular}{@{}lp{0.64\linewidth}@{}}
 \toprule
 Result & Guarantee and scope \\
 \midrule
@@ -78,14 +86,45 @@ approaches utilitarian optimality, and a universal upper bound
 excludes egalitarian optimality. The three-fiber rule has sharp
 factors $2/3$ and $1/2$ for its own outcomes
 (Section~\ref{sec:welfare}).\\
+BLS: drop Pareto & Position obliviousness alone with weak DSIC
+forces zero normalized ratio at every $\varepsilon<1$
+(Theorem~\ref{thm:drop-po}).\\
+BLS: drop position & The Pareto-optimal three-tier scan has exact
+normalized ratio $1/2$ for $\varepsilon\ge2/3$
+(Theorem~\ref{thm:po-scan}).\\
+Smaller budgets & Five- and six-fiber guarantees; no cap-two hitting
+DSIC table for $k\ge4$ (Theorems~\ref{thm:small-fiber}
+and~\ref{thm:cap-two}).\\
+Fiber-local barrier & For $n\ge3$ and $k\le n+1$, a positive
+normalized ratio requires budget one (Theorem~\ref{thm:fiber-barrier}).\\
 T2/GSP & The regulated rule is individually truthful under
 \eqref{eq:H}. Triple overlaps defeat independent cell caps, and two
 agents can jointly gain even on the restricted domain
 (Section~\ref{sec:multi}).\\
 \bottomrule
 \end{tabular}
-\caption{Main results.}
+\caption{Main results for MO~386375 and the non-excludable fairness questions raised by Bei, Lu, and Suksompong.}
 \label{tab:results}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.23\linewidth}p{0.43\linewidth}@{}}
+\toprule
+ & Position oblivious & Position obliviousness not required\\
+\midrule
+Pareto optimal & Zero at every budget (BLS Theorem~6.2) &
+$1/2$ at $\varepsilon\ge2/3$; positivity open below $2/3$.\\
+Pareto not required & Zero at every budget (Theorem~\ref{thm:drop-po}) &
+At least $1/4$ on $[1/2,3/5)$, $1/3$ on $[3/5,2/3)$, and
+$1/2$ on $[2/3,1)$; positivity open below $1/2$.\\
+\bottomrule
+\end{tabular}
+\caption{Known normalized guarantees for deterministic non-excludable
+weak-DSIC rules, $n=2$, under the weak budget $0<\varepsilon<1$.
+A condition not required is dropped, not negated.}
+\label{tab:quadrants}
 \end{table}
 
 \section{Model and preliminaries}
@@ -143,6 +182,19 @@ reports. Trimming an optimal outcome by arbitrarily small positive
 length gives the same suprema for the strict budget. We use the
 infimum of $U/U_\varepsilon^*$ or $E/E_\varepsilon^*$ over profiles
 as a rule's worst-case approximation ratio.
+
+For any $n$, the \emph{normalized egalitarian ratio} of a rule is
+\[
+ \inf_{(A_1,\ldots,A_n)\in\Udom^n}
+ \min_i \frac{\length{A_i\cap f(A_1,\ldots,A_n)}}{\length{A_i}}.
+\]
+An outcome is \emph{Pareto optimal} if no feasible outcome gives
+every agent at least as much utility and at least one strictly more.
+A two-agent rule is \emph{position oblivious} if the ordered utility
+pair at the reported profile depends only on
+$\length{A\setminus B}$, $\length{B\setminus A}$, and
+$\length{A\cap B}$. The length approved by neither is determined
+by these three numbers. No invariance of the outcome set is required.
 
 \subsection{The Lean baseline}
 \label{sec:baseline}
@@ -619,6 +671,368 @@ interval. The omission is $0$ or $2$, yielding minimum utility
 $h$ against optimum $2h$.
 \end{proof}
 
+\section{Separating Pareto optimality from position obliviousness}
+\label{sec:bls}
+
+\subsection{An impossibility without Pareto optimality}
+
+\begin{theorem}[Position-oblivious impossibility]
+\label{thm:drop-po}
+For every $0<\varepsilon<1$, a deterministic non-excludable rule for
+two agents satisfying weak DSIC and position obliviousness under the
+weak budget has normalized egalitarian ratio zero. Neither Pareto
+optimality, anonymity, nor minimum spending is assumed.
+\end{theorem}
+
+\begin{proof}
+Let $s=\length{f(I,I)}$. Applying DSIC first to agent~1 of type $I$
+against $B$ and then to agent~2 of type $I$ against $I$ gives
+\[
+ \length{f(A,B)}\le\length{f(I,B)}\le s\le\varepsilon<1.
+\]
+Thus $s$ is an attained global spending cap. At $(I,B)$, with
+$b=\length{B}$, agent~2 obtains exactly $\min(b,s)$. Indeed, choose
+a type $B^*$ of length $b$ that captures $\min(b,s)$ of $f(I,I)$.
+Take that much from $f(I,I)$ and, if needed, pad from the complement.
+Such cuts use whole endpoint cells and a prefix of at most one cell
+in each reservoir. Close the positive-length pieces to get a legal
+report. DSIC at $(I,B^*)$ against the deviation to $I$ gives the
+lower bound, position obliviousness transfers it to $(I,B)$, and the
+cap and type length give the upper bound.
+
+Call $(A,B)$ covering if $\length{A\cup B}=1$, and put
+$c=\length{A\cap B}$. For any source $Y=f(X,B)$ with the same exact
+opponent report $B$, we have
+\begin{equation}
+ u_A(f(A,B))\ \ge\ \length{Y\setminus B}
+       +\min(c,\length{Y\cap B}).
+ \label{eq:recapture}
+\end{equation}
+To see this, make a type $A^*$ from the complement of $B$ and a
+length-$c$ cut of $B$ capturing as much of $Y$ as possible. Cut from
+$Y\cap B$ first, then pad from $B\setminus Y$. Closing positive-length
+components changes only endpoints and does not change the fixed
+opponent report. At $(A^*,B)$ agent~1 could obtain $Y$ by reporting
+$X$. Apply DSIC there and transfer the bound by position obliviousness:
+the two covering profiles have the same support lengths. The same
+argument applies for agent~2 with agent~1's report fixed.
+
+Write $x,y,z$ for the lengths selected from the first exclusive cell,
+the second exclusive cell, and the common cell at the target. Using
+the target itself as source in both recapture inequalities gives
+\[
+ z\ge\min(c,y+z),\qquad z\ge\min(c,x+z).
+\]
+If $z<c$, these inequalities force $x=y=0$. But if $c\le s$, taking
+$Y=f(I,B)$ in \eqref{eq:recapture} gives utility at least $c$, since
+$\length{Y\cap B}=\min(b,s)\ge c$. Hence every covering profile with
+$c\le s$ selects the entire common cell in measure: $z=c$.
+
+Suppose the normalized ratio is $\gamma>0$. In particular $s\ge\gamma$.
+Let $d=(1-s)/2$, $\delta=\gamma d>0$, and choose $N\ge1$ with
+$h=s/N\le\delta$. Set $\ell_i=d+ih$ for $0\le i\le N$. For each
+$i+j\ge N$ there are covering profiles of lengths $(\ell_i,\ell_j)$,
+for example $[0,\ell_i]$ and $[1-\ell_j,1]$. Their common length is
+$c=(i+j-N)h\le s$. By position obliviousness and $z=c$, their exclusive
+takes $x_{ij},y_{ij}$ are fixed.
+
+We prove $x_{ij},y_{ij}\ge\delta$ by induction on $i+j-N$. At level
+zero, the overlap is null and the ratio bound gives both inequalities.
+At a positive level both indices are at least one. Fix the second
+agent's exact report of length $\ell_j$ and form a covering source of
+lengths $(\ell_{i-1},\ell_j)$ by adjoining an overlap cut of length
+$c-h$ to the complement. The source selects $x_{i-1,j}$ outside the
+fixed report and $c-h+y_{i-1,j}\ge c$ inside it. By
+\eqref{eq:recapture}, $x_{ij}+c\ge x_{i-1,j}+c$, giving the first
+inequality. Fixing the first agent's report and using the source of
+lengths $(\ell_i,\ell_{j-1})$ likewise gives $y_{ij}\ge y_{i,j-1}$,
+since the source selects $c-h+x_{i,j-1}\ge c$ inside the fixed report.
+At $(N,N)$ the output contains common length $s$ plus at least
+$2\delta$ exclusive length, contradicting the cap. The infimum is
+therefore zero by nonnegativity.
+\end{proof}
+
+Only the disjoint covering profiles need a uniform positive lower
+bound in the propagation. Pointwise positivity as in MO~386375
+does not supply that bound. Unlike in the original Theorem~6.2,
+no profile is assumed to exhaust the budget.
+
+\subsection{A Pareto-optimal common/retained/residual scan}
+
+\begin{theorem}[Dropping position obliviousness]
+\label{thm:po-scan}
+For every $2/3\le\varepsilon<1$, there is a deterministic anonymous
+non-excludable weak-DSIC rule with Pareto-optimal finite interval
+outputs under the weak budget and exact normalized egalitarian ratio
+$1/2$. It is not position oblivious. The same rule is weakly DSIC and
+Pareto optimal at smaller positive budgets, but then has ratio zero.
+\end{theorem}
+
+\begin{proof}
+Use the three labels at $t,t+1/3,t+2/3$, $0\le t<1/3$.
+For local approval ballots $R,B$ let $K(R,B)$ be the two labels kept
+by the Condorcet omission rule of Theorem~\ref{thm:fiber}. As proved
+there, this rule is symmetric and weakly DSIC, and retains at least
+half the labels in each approval. It omits a label of minimum approval
+count, so it omits an unapproved label whenever one exists, and omits
+a common label only if both ballots are full. Set
+\[
+ C(R,B)=R\cap B,\qquad U(R,B)=R\cup B,\qquad
+ P(R,B)=C(R,B)\cup\bigl(U(R,B)\cap K(R,B)\bigr).
+\]
+For each of the four stages $D=\varnothing,C,P,U$, true local ballot
+$A$, fixed opponent $B$, and report $R$, we claim
+\begin{align}
+ \length{D(A,B)\cap A}&\ge\length{D(R,B)\cap A},\label{eq:scan-true}\\
+ \length{D(A,B)\setminus A}&\le\length{D(R,B)\setminus A}.
+ \label{eq:scan-false}
+\end{align}
+Here and below, bars on finite label sets mean cardinality. For
+$\varnothing,C,U$ both inequalities are direct: at truth the common
+stage selects exactly all truly common labels with no false ones, and
+the union stage selects all true labels with false set $B\setminus A$.
+At stage $P$, restricting $K$ to the union does not remove truthfully
+valued labels at truth and cannot increase deviation utility.
+Restoring a common omitted label can happen only at a both-full
+profile. If truth is both-full it already obtains all true labels; if
+the deviation is both-full, the opponent is full and the truthful
+common stage already gives all true labels. Thus local DSIC gives
+\eqref{eq:scan-true} in all cases.
+
+For \eqref{eq:scan-false} at $P$, put $G=B\setminus A$. The stage
+selects at least $\length{G}-1$ false labels at every report because
+it deletes at most one label from the union. If truth leaves out a
+label in $G$, this lower bound suffices. Otherwise truth selects
+exactly $\length{G}$ false labels. A deviation giving fewer must
+omit a label in $G$ and add no false labels from outside $B$. A label
+is deleted from $P$ only when the union is full, so the deviating
+union is full. Every reported label outside $B$ is true, so the
+truthful union is full too. Neither profile is both-full: the
+deviation deletes a label, and at truth there is a false label in
+$B$. Both stage outputs therefore have two labels. Fewer false labels
+under the deviation would mean more true labels, contradicting
+\eqref{eq:scan-true}.
+
+Scan the disjoint tiers $C$, $P\setminus C$, $U\setminus P$ in
+that order, starting again at $t=0$ in each tier. Stop at the first
+cutoff at which the cumulative selected length reaches $\varepsilon$,
+or take the entire union if it fits. The cumulative length is
+continuous in the scan parameter within each tier, since it is the
+integral of a bounded step function. At the cutoff we keep the
+translated positive-length intervals and close their components.
+There are finitely many, by the partition at translated report
+endpoints and the one cutoff. The rule is deterministic and
+anonymous. It selects positive length on every legal profile.
+
+\emph{Pareto optimality.} The scan attains both the union and common
+bounds in \eqref{eq:util}: it selects only approved cake and considers
+all common cake first. It maximizes the sum of utilities, and thus
+cannot be Pareto dominated.
+
+\emph{Weak DSIC.} Fix the true type and the opponent. At a common
+intermediate cutoff, both scans on each fiber are at the same stage
+among $\varnothing,C,P,U$. Integrating \eqref{eq:scan-true} and
+\eqref{eq:scan-false} shows that the truthful cumulative prefix has
+at least as much true utility and no more unvalued mass than the
+deviating one. If the deviation stops no later than truth, compare
+at the deviating cutoff and extend the truthful prefix. If it stops
+later and truth selects the entire union, truth already gets all
+its demand. Otherwise truth spends $\varepsilon$. Its unvalued mass
+at its own cutoff is no larger than at the deviating cutoff, where
+the integrated second inequality bounds it by the deviating
+unvalued mass. Subtract from the full truthful budget and the
+at-most-full deviating budget to obtain DSIC.
+
+\emph{Guarantee.} Let $H$ be the original two retained labels per
+fiber restricted to the approved union, lifted to the cake, and let
+$z=\length{C\setminus H}$, with $C$ now denoting the common cake.
+Then $\length{H}\le2/3$ and each agent gets at least half her demand
+from $H$. If common cake alone fills the budget, each agent gets
+utility $\varepsilon\ge2/3$, hence normalized utility at least
+$2/3$. Otherwise all common cake is selected. By the end of the
+second tier the scan has considered $H\cup C$ (of length
+$\length{H}+z$). At most $\max(0,\length{H}+z-\varepsilon)\le z$
+is lost from $H$, while each agent gains $z$ from newly included
+common cake. Neither utility falls below the value of $H$.
+
+\emph{Sharpness and position dependence.} Let $0<h<1-\varepsilon$.
+On the last parameter interval of length $h$, the ballots are
+$\{0,1\}$ and $\{1,2\}$. On earlier fibers agent~1 is absent and
+agent~2 is full. The second tier ends at cumulative length $2/3$.
+The late omission is $0$ (it beats $2$), and the third tier stops
+before reaching the late interval because $\varepsilon-2/3<1/3-h$.
+Agent~1 gets $h$ out of $2h$. Interchanging only the late ballots
+preserves the ordered support lengths and all tier masses on each
+fiber, but gives agent~1 both late labels rather than one. Thus the
+ratio is exactly $1/2$ and the rule is not position oblivious.
+
+If $\varepsilon<2/3$, take $\varepsilon/2<q<1/3$, put agent~2's
+full ballot on $[0,q)$ and agent~1's singleton approval on
+$(q,1/3)$. There is no common cake, and the earlier retained cake
+has length $2q>\varepsilon$. Agent~1 gets nothing. This is a
+failure of this particular scan, not a general impossibility.
+\end{proof}
+
+\paragraph{Why physical left-to-right top-up fails.}
+Consider instead restricting the original retained set to the union
+and then filling from the remainder in physical order. Split the
+fiber parameter into equal slabs indexed by $g$; encode label $j$
+on slab $g$ by bit $3g+j$. Physical order is by $j$ then $g$.
+With two slabs and budget four atoms, reports $(15,23)$ have all
+three labels common in the first slab and two exclusive labels
+in the second. The retained mask $30$ already fills the budget,
+giving utilities $(3,3)$ in atom units. Mask $15$ gives $(4,3)$ at
+the same cost. With three slabs and budget six atoms, reports
+$(120,7)$ give mask $119$: the unique top-up atom is label $0$ on
+the first slab, not valued by agent~1. Reporting $121$ falsely
+adds this atom; the first slab now omits label $1$ and top-up
+takes label $0$ on the second slab. The resulting mask $125$
+raises agent~1's true utility from three atoms to four. The examples
+use atom lengths $1/6$ and $1/9$, respectively, so both embed
+directly as closed interval reports at budget $2/3$.
+
+\subsection{Smaller-budget fiber rules and the cap-two obstruction}
+\label{sec:small-fibers}
+
+\begin{theorem}[Five and six fibers]
+\label{thm:small-fiber}
+For $3/5\le\varepsilon<1$ there is a deterministic anonymous
+non-excludable weak-DSIC rule with normalized ratio $1/3$ and raw
+egalitarian approximation at least $1/3$. For $1/2\le\varepsilon<1$
+another such rule has normalized ratio $1/4$ and raw approximation
+at least $1/4$. Both satisfy the weak budget and have finite
+interval-union outputs. Neither asserts Pareto optimality.
+\end{theorem}
+
+\begin{proof}
+For a $k$-label fiber, use the points $t+j/k$, $0\le t<1/k$,
+$0\le j<k$. A type $A$ induces ballot $a_A(t)$ of all labels
+whose points lie in $A$. Encode a ballot by the mask $\sum_{j\in a}2^j$.
+Use the frozen arrays under keys \texttt{5,3:anonymous} and
+\texttt{6,3:anonymous} of
+\href{https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/blob/main/scripts/kfiber_witnesses.json}{\texttt{scripts/kfiber\_witnesses.json}}.
+The kept mask for the ordered ballot masks $(a,b)$ is entry $2^k a+b$
+with zero-based indexing.
+
+Here is the finite certificate test used in this proof. Decode every
+entry $S(a,b)$ and check $\length{S(a,b)}\le3$,
+$S(a,b)=S(b,a)$, and for each nonempty ballot $a$ the inequality
+$\length{S(a,b)\cap a}/\length a\ge r$ (and the corresponding
+inequality for $b$). For every ordered triple $(a,b,x)$ of masks,
+including zero, compare $\length{S(a,b)\cap a}$ with
+$\length{S(x,b)\cap a}$ and $\length{S(a,b)\cap b}$ with
+$\length{S(a,x)\cap b}$, requiring the former in each pair to
+be at least the latter. The two arrays pass these exact comparisons
+on all $1{,}024$ and $4{,}096$ profiles, with $65{,}536$ and
+$524{,}288$ incentive comparisons respectively. The minimum shares
+are $r=1/3$ and $r=1/4$ (see Section~\ref{sec:verification}).
+This is an exhaustive certificate check, not an assumption that a
+solver's returned table is valid or optimal.
+
+Partition the parameter interval at translated report endpoints.
+On each open cell of the partition apply the constant table entry,
+translate the selected copies back, and close their union of
+positive-length pieces. Anonymity holds for the closed output.
+The output measure is at most $3/k$. Under any deviation we
+evaluate utility on the true ballot; the pointwise comparisons
+integrate to weak DSIC. Moreover,
+\[
+ u_{A_i}(Y)
+ =\int_0^{1/k}\length{S(t)\cap a_{A_i}(t)}\,dt
+ \ \ge\ r\int_0^{1/k}\length{a_{A_i}(t)}\,dt
+ =r\length{A_i}.
+\]
+Thus the output is nonempty and $E(Y)\ge r E_\varepsilon^*$,
+since $E_\varepsilon^*\le\min_i\length{A_i}$ and is positive.
+To realize the exact normalized infimum, use a minimizing ballot
+profile on a short parameter interval and let the focal type
+approve only there. If the opponent's ballot there is empty,
+give that opponent a positive-length report on a disjoint
+parameter interval. Locality leaves the focal share unchanged.
+Neither rule is Pareto optimal: make both ballots full on an
+interval of length $h$ with $0<kh<\varepsilon$ and empty elsewhere.
+Selecting all approved cake strictly improves both utilities.
+\end{proof}
+
+\begin{theorem}[Finite cap-two obstruction]
+\label{thm:cap-two}
+For $k\ge4$, no two-agent deterministic table on $k$ equally
+weighted labels can keep at most two labels, intersect every
+nonempty reported ballot, and satisfy weak DSIC for the utility
+$\length{A\cap S}$ of true ballot $A$ from kept set $S$.
+The conclusion does not require anonymity or empty ballots.
+A cap of one is already impossible at $k\ge2$.
+\end{theorem}
+
+\begin{proof}
+With cap one, two distinct singleton reports cannot both be hit.
+For four labels encode ballots as masks with singleton values
+$1,2,4,8$. It suffices to use ballots $1,\ldots,14$. At each
+profile $(a,b)$ begin with the domain of masks in
+$\{1,2,3,4,5,6,8,9,10,12\}$ that intersect both ballots.
+At $(3,12)$ the domain is $\{5,6,9,10\}$. By permuting within
+the two disjoint pairs, arrange that a hypothetical table returns
+$5$ there; this relabels the whole table rather than assuming label
+symmetry. Restrict that domain to $\{5\}$.
+
+The following certificate is read left to right, then top to
+bottom, in groups of five integers $a,b,x,c,d$. In each group,
+delete $x$ at $p=(a,b)$ using $q=(c,d)$. They agree on exactly
+one voter's ballot. If $p_i,q_i$ are the two ballots of the changing
+voter, a deletion is valid when each mask $y$ in the current domain
+at $q$ violates at least one of the two DSIC comparisons:
+\[
+ \length{p_i\cap x}<\length{p_i\cap y}
+ \quad\text{or}\quad
+ \length{q_i\cap y}<\length{q_i\cap x}.
+\]
+Thus no admissible table can use the deleted mask. For instance
+the first group deletes $3$ at $(3,5)$ because the second voter
+of true ballot $5$ gains from one label to two by switching to
+$12$, which gives mask $5$. The 56 exact checks leave the domain
+at $(6,10)$ empty: its original masks $2,3,6,10,12$ are removed
+in the final five steps.
+\begin{verbatim}
+3 5 3 3 12         5 12 12 3 12       2 5 3 3 5
+5 8 12 5 12        5 10 12 5 12       6 5 5 2 5
+14 5 5 2 5         6 1 5 6 5          14 1 5 14 5
+5 9 5 5 8          5 11 5 5 8         4 9 5 5 9
+4 11 5 5 11        6 3 6 6 1          6 11 6 6 1
+4 3 6 6 3          12 3 6 6 3         14 3 6 6 3
+4 11 6 6 11        12 9 9 4 9         14 9 9 4 9
+12 3 9 12 9        12 11 9 12 9       12 11 10 4 11
+12 2 10 12 11      12 3 10 12 11      5 3 3 4 3
+5 10 3 5 3         12 5 12 12 3       14 1 9 14 9
+8 5 12 12 5        12 6 12 12 2       8 6 12 12 6
+14 3 10 14 1       8 3 10 14 3        9 5 5 8 5
+11 5 5 8 5         9 4 5 9 5          11 4 5 11 5
+11 6 6 8 6         11 4 6 11 6        9 3 3 8 3
+9 2 3 9 3          9 12 9 9 4         11 12 9 9 12
+11 12 10 11 4      2 12 10 11 12      9 10 9 9 2
+5 10 9 9 10        6 12 12 2 12       6 8 12 6 12
+6 10 12 6 12       6 10 2 5 10        6 10 3 5 10
+6 10 10 5 10       6 10 6 6 8
+\end{verbatim}
+For larger $k$, restrict both ballots to four fixed labels and
+project each output to those labels. The projection preserves every
+relevant utility and hit and cannot increase the cap. This would give
+the impossible four-label table.
+\end{proof}
+
+\paragraph{A two-scale composition fails at budget $4/9$.}
+Group nine equal labels in three consecutive blocks of three. Use
+the three-label omission rule first on block ballots (a block is
+approved if any of its labels is approved), then separately inside
+each kept block. This keeps four labels and hits every nonempty
+ballot, but is not DSIC. For true ballots $\{0,1,3\}$ and $\{6\}$,
+the kept blocks are $1,2$ and the kept labels are $\{3,5,6,8\}$.
+If the first agent reports $\{0,1\}$, the kept blocks are $0,2$
+and the kept labels $\{0,1,6,8\}$. True utility rises from one
+label to two. Using the ballots throughout the nine-label fiber
+parameter gives a deviation from $1/9$ to $2/9$ in the continuum.
+Neither this counterexample nor Theorem~\ref{thm:cap-two} rules
+out more general rules at budgets below $1/2$.
+
 \section{Multi-agent extensions and coalition deviations}
 \label{sec:multi}
 
@@ -731,6 +1145,149 @@ Using an infinite dense small pool in this same rule would
 return the entire pool on the full-cake profile. A dense pool
 of length below one cannot be a finite closed interval union.
 
+\section{A multi-agent fiber-local barrier}
+\label{sec:fiber-barrier}
+
+Let $T=[0,1/k)$ and $L_k=\{0,\ldots,k-1\}$. At $t\in T$ a
+report induces the ballot of labels $j$ such that $t+j/k$ lies
+in the report. A rule is \emph{fiber-local} if its kept set on that
+fiber is $F_t(p)\subseteq L_k$ for the local ballot profile $p$,
+independently of reports elsewhere. Measurability means $t\mapsto
+F_t(p)$ is measurable for every fixed $p$. In an \emph{omit-one}
+rule the kept set has size $k-1$. For such a rule utility on a fiber
+is the size of the true ballot minus one if the omitted label is
+approved. This is a dichotomous choice comparison
+\cite{bogomolnaia2005}, but the constraint here is to protect singleton
+\emph{approvals} against being omitted, not to guarantee a good
+choice for each nonempty set of acceptable omissions.
+
+\begin{theorem}[Fiber-local barrier]
+\label{thm:fiber-barrier}
+Let $n\ge3$ and $k\ge1$. Under the weak aggregate budget, a measurable
+deterministic non-excludable fiber-local rule that is weakly DSIC and
+has positive normalized ratio must satisfy
+\[
+ \varepsilon\ge\frac{\min(k,n+1)}{k}.
+\]
+In particular no such rule with $k\le n+1$ works below budget one.
+No omit-one rule with $k\in\{n+1,n+2\}$ has both properties, even
+if the table is allowed to vary measurably with $t$. Neither
+anonymity, position obliviousness, nor Pareto optimality is assumed.
+\end{theorem}
+
+\begin{proof}
+\emph{Finite refutations.} A finite table is \emph{hitting} if its
+kept set intersects every nonempty ballot at the profile. We need
+the following two finite facts for three agents: there is no weak-DSIC
+hitting table on four labels with cap three, and none on five labels
+keeping exactly four. The first already fails on ballots of sizes
+$1,2,3$, the second on sizes $1,2,4$. The following certificate proof
+uses ordered profiles, without imposing anonymity.
+
+For each profile $p$ introduce a Boolean $X_{p,A}$ for each
+eligible mask $A$ (respecting the cap or exact size and hitting
+every ballot at $p$). Include the disjunction over eligible masks,
+and $\neg X_{p,A}\lor\neg X_{p,D}$ for distinct masks in the row.
+For each unilateral line $\ell$ (the voting position and ordered
+opponent ballots held fixed), introduce a Boolean $Y_{\ell,A}$ for
+each mask eligible somewhere on that line. At each row $p$ of the
+line, for the varying voter's ballot $B$ and every eligible $A$, add
+\[
+ \neg X_{p,A}\lor Y_{\ell,A},\qquad
+ \neg X_{p,A}\lor\neg Y_{\ell,D}
+ \quad\text{for each }D\text{ with }\length{B\cap D}>\length{B\cap A}.
+\]
+The first clause is unconditional for eligible $A$; the comparison
+in the second ranges over masks eligible anywhere on the line.
+A hitting weak-DSIC rule satisfies these clauses by setting the
+menu variables to the actual range of outcomes. Conversely a
+satisfying assignment selects a unique entry in each row. If an
+entry $D$ attainable by deviation were better than the truthful
+entry $A$, the deviating row would force $Y_{\ell,D}$ and the
+truthful row would forbid it.
+
+The finite proof data are the two ordered refutations in
+\href{https://github.com/zianyan233/truthful-nonexcludable-cake-sharing/blob/main/scripts/search_n_fiber.py}{\texttt{scripts/search\_n\_fiber.py}},
+under the case keys for $(k,\text{kept})=(4,\le3)$ and $(5,4)$.
+For literal numbering, assign row variables first, enumerating
+ordered profiles lexicographically by increasing ballot mask and
+then eligible masks in increasing order. Assign menu variables
+next, using lexicographic opponent tuples, increasing varying
+position, and increasing eligible mask within each line. The
+four-label proof adds $\neg v_{18008}$, $v_{18453}$, and the empty
+clause, where the numerical subscripts denote variable IDs
+(which may refer to row or menu variables). The five-label
+certificate has 767 additions and ends with the empty clause.
+For either certificate, to check an addition, negate its literals
+and repeatedly set the sole unset literal of any all-otherwise-false
+clause to true, until a clause is false or two forced literals
+contradict one another. Reject if propagation halts without a
+contradiction. Then add the checked clause and continue, disregarding
+proof deletions. Each forced literal follows under the temporary
+assumptions, so each accepted addition is entailed by the previous
+clauses. In both cases the replay reaches the empty clause. Thus the
+formulas are inconsistent; the conclusion is an exact proof using
+certificate data, not a SAT solver verdict. A full-domain table would
+restrict to these subdomains and preserve the tested deviations, so
+it too is impossible.
+
+\emph{Singleton padding.} Suppose a DSIC hitting table with $n$
+agents and $k\ge n+1$ always keeps at most $n$ labels. Designate
+$n-3$ distinct labels for $n-3$ padding voters, each reporting its
+own singleton. Those labels must always be kept. Let the other
+three voters vary on a disjoint set of four labels. Project the
+outcome to those four labels; paying for the padding leaves a cap
+of three, and projected utilities and hitting are unchanged for
+the three varying voters. This contradicts the first refutation.
+If $k=n+2$ and the original rule omits one, there are instead five
+labels left after padding, exactly four of which are kept, giving
+the second contradiction. At $k=n+1$ omit-one is already excluded
+by the cap argument. At $k\le n$, a profile containing the
+singleton of every label forces all $k$ labels to be kept.
+
+\emph{Localizing continuum constraints.} Suppose a rule satisfies
+the hypotheses with a ratio at least $\gamma>0$. Fix two local
+profiles $p,q$ differing only at position $i$. On any interval
+$J$ strictly inside $T$, realize $p$ and deviate to $q$ only
+there. Use identical nonempty anchors outside $J$ as needed so
+all reports, truthful and deviating, are admissible. Off $J$ the
+outcomes coincide up to endpoints by locality. DSIC implies
+\[
+ \int_J \bigl(\length{F_t(p)\cap p_i}-\length{F_t(q)\cap p_i}\bigr)\,dt
+ \ \ge\ 0.
+\]
+For a profile with $p_i\ne\varnothing$, realize it on $J$ with the
+focal voter approving only the $p_i$-translates of $J$ and with
+outside anchors only for other voters as needed. The ratio bound
+implies
+\[
+ \int_J \bigl(\length{F_t(p)\cap p_i}-\gamma\length{p_i}\bigr)\,dt
+ \ \ge\ 0.
+\]
+All these integrands are bounded and measurable. Nonnegative
+integrals on every interior interval imply a nonnegative function
+almost everywhere by Lebesgue differentiation. There are only finitely
+many profiles and unilateral comparisons, so for almost every $t$,
+$F_t$ is simultaneously a finite DSIC hitting table. In particular,
+varying an omit-one table with $t$ does not circumvent either
+refutation.
+
+\emph{Aggregate budget.} By padding or by the singleton profile,
+the largest output size at almost every $t$ is at least
+$m_0=\min(k,n+1)$. Choose the first maximizing profile in a fixed
+finite order to obtain a measurable finite-valued function. For
+every $\eta>0$ it agrees outside a set of measure less than $\eta$
+with a profile constant on finitely many intervals: approximate
+its finitely many level sets in measure by finite unions of intervals
+and break any overlap by the same order. An all-full anchor on a
+sufficiently short interval, counted in the error $\eta$, ensures
+nonempty reports. Translating the selected ballot sets into reports
+and closing their positive-length pieces changes only endpoints.
+On this admissible profile the output has length at least
+$m_0(1/k-\eta)$. The weak budget bounds this for every $\eta>0$,
+so $\varepsilon\ge m_0/k$.
+\end{proof}
+
 \section{Machine verification and reproducibility}
 \label{sec:verification}
 
@@ -740,13 +1297,16 @@ checks \texttt{OMA.disproof}, and the proof file contains zero
 \texttt{sorry} placeholders. The file imports the problem statement
 and negates its type. The companion file
 \texttt{CakeSharingTheorems.lean} formalizes both impossibilities
-in Theorem~\ref{thm:t3} and the inequality in
+in Theorem~\ref{thm:t3}, the inequality in
 Theorem~\ref{thm:upper} using the closed-form benchmark
-\eqref{eq:egal}. Its upper-bound argument keeps the strategic
-agent's position fixed and requires weak DSIC in that position.
-The axiom checks report only \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound} for these
-declarations and the baseline.
+\eqref{eq:egal}, and the position-oblivious impossibility without
+Pareto optimality in Theorem~\ref{thm:drop-po}
+(\texttt{position\_oblivious\_egalitarian\_ratio\_zero}). Its
+T4 upper-bound argument keeps the strategic agent's position fixed
+and requires weak DSIC in that position. The axiom checks report
+only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} for all ten public declarations in
+\texttt{CakeSharingTheorems.lean} and for the baseline.
 
 The Python test suites use exact arithmetic with
 \texttt{fractions.Fraction} and integer masks on finite grids.
@@ -796,30 +1356,132 @@ Condition \eqref{eq:H} is assessed for the deviating agent's true type.}
 \label{tab:fuzz}
 \end{table}
 
+\subsection{Checks for the non-excludable fairness frontier}
+
+Run the following commands from the repository root. The default
+replays below use only the Python standard library and all exited
+with status zero.
+\begin{verbatim}
+python3 -B scripts/verify_drop_po.py
+python3 -B scripts/search_kfiber.py --verify-only
+python3 -B scripts/search_po_truthful.py
+python3 -B scripts/search_n_fiber.py
+\end{verbatim}
+\begin{itemize}
+\item \texttt{verify\_drop\_po.py}: 1,001 exact overlap-recapture
+cases. The pairs $(s,\gamma)=(1/10,1/50),(1/2,1/8),(2/3,1/10),
+(9/10,1/10)$ give grid sizes $N=12,16,40,180$ and
+$91,153,861,16{,}471$ states, forcing spending at least
+$59/500,9/16,7/10,91/100$, respectively. For $m=2,3,4$
+whole atoms all budgets $k<m$ were UNSAT, and $k=m$ was SAT.
+The search node counts for increasing $k$ are $(0,1)$,
+$(0,1,4)$, and $(0,1,2,7)$.
+\item \texttt{search\_kfiber.py --verify-only}: 56 checked
+eliminations, and the nine-label failure with masks
+$(A,B,\mathrm{lie})=(11,64,3)$, outcomes $360\to323$, true
+utility $1/9\to2/9$. The explicit three-label rule passed 1,024
+DSIC comparisons (including identity reports), with share $1/2$.
+The cases $(k,\mathrm{cap})=(3,1),(4,2),(5,2),(6,2)$ are UNSAT
+by certificate in both modes. The frozen SAT witnesses give:
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$(k,\mathrm{cap})$ & Profiles & DSIC comparisons &
+Anonymous share & Unrestricted share\\
+\midrule
+$(5,3)$ & 1,024 & 65,536 & $1/3$ & $1/5$\\
+$(6,3)$ & 4,096 & 524,288 & $1/4$ & $1/4$\\
+$(3,2)$ & 64 & 1,024 & $1/2$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These shares are observed minima for particular witnesses, not
+optima in either class.
+\item \texttt{search\_po\_truthful.py}: 512 ordered local
+type/opponent/lie triples; the omission table has share $1/2$,
+and the two-slab prefixes at budgets $4,9/2,5$ in atom units
+each have share $1/2$. It reproduces the top-up masks
+$30\to15$ with utilities $(3,3)\to(4,3)$ for Pareto dominance,
+and $119\to125$ with true utility $3\to4$ for manipulation.
+For the whole-atom budgets $b=1,\ldots,m-1$, the output below
+records UNSAT or SAT. All whole-atom SAT witnesses have share $1/2$;
+each divisible case has an independently checked rational witness.
+\begin{center}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$m$ & Whole atoms, in budget order & Divisible shares\\
+\midrule
+3 & UNSAT, SAT & $1/4,\ 1/2$\\
+4 & UNSAT, UNSAT, SAT & $1/6,\ 1/2,\ 1/2$\\
+5 & UNSAT, UNSAT, UNSAT, SAT & $1/8,\ 1/3,\ 1/2,\ 1/2$\\
+6 & UNSAT, UNSAT, UNSAT, SAT, SAT & $1/10,\ 1/4,\ 1/2,\ 1/2,\ 1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Budget one uses the disjoint-singleton obstruction. The cases
+$(m,b)=(4,2),(5,2),(5,3),(6,2),(6,3)$ check respectively
+$9,11,2594,12,2177$ RUP additions from
+\texttt{scripts/whole\_atom\_certificates.json.gz}. These tests
+do not equate indivisible or divisible atoms with the continuum.
+\item \texttt{search\_n\_fiber.py}: the Condorcet control and the two
+modes at $n=2,k=3$, keeping two, each report 64 profiles, 896
+nonidentity deviations, ratio $1/2$, and budget $2/3$. All
+three-agent cases below are UNSAT; zero additions means the
+initial formula already contains the empty clause.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$k$ & Kept & Ballot sizes & Anonymous RUP & Unrestricted RUP\\
+\midrule
+3 & 2 & $1$ & 0 & 0\\
+4 & 3 & $1,2$ & 3 & 4\\
+5 & 4 & $1,2,4$ & 167 & 767\\
+4 & 2 & $1$ & 0 & 0\\
+4 & $\le3$ & $1,2,3$ & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{itemize}
+
 \paragraph{Disclosure on formal verification and AI assistance.}
 AI tools assisted the research, implementation, and manuscript
 drafting. The kernel-checked results reported here are the
 historical two-agent baseline at budget $1/10000$, both strict
-incentive impossibilities, and the universal egalitarian upper
-bound. The other results are given by mathematical proofs.
-Exact finite checks exercise implementations and examples on
-their stated input families.
+incentive impossibilities, the universal egalitarian upper
+bound, and the position-oblivious impossibility without Pareto
+optimality. The other results are given by mathematical proofs, including
+explicit finite certificates where stated. Exact finite checks
+also exercise implementations and examples on their stated input
+families.
 
 \section{Open problems}
 
 \begin{enumerate}
-\item For $n\ge3$, determine whether an anonymous non-excludable rule
-can satisfy weak DSIC, strict budget, and pointwise positivity on the
-unrestricted interval-union domain. The triple witness identifies a
-failure of independent caps on exact support cells.
-\item Determine the optimal worst-case egalitarian approximation.
-For $\varepsilon<2/3$ the universal upper bound holds and the
-existence of a positive lower bound is open here. For
-$\varepsilon>2/3$ the strict-budget optimum lies between $1/2$
-and the bound in Theorem~\ref{thm:upper}. At $\varepsilon=2/3$
-the same interval is proved for the weak-budget class. The
-sharp factors for the three-fiber rule leave open the optimum
-over all mechanisms, including the strict-budget case at equality.
+\item For $n=2$, does a deterministic non-excludable weak-DSIC
+rule with positive normalized egalitarian ratio exist at any
+$\varepsilon\in(0,1/2)$? With the additional requirement of Pareto
+optimality, the positive-ratio existence problem is open for
+$\varepsilon\in(0,2/3)$ in this model. Position obliviousness cannot
+be required in either problem.
+\item Determine the optimal worst-case raw egalitarian approximation
+for $n=2$ over $(0,1)$. Under the weak budget the known lower
+bounds are $1/4$ on $[1/2,3/5)$, $1/3$ on $[3/5,2/3)$, and
+$1/2$ on $[2/3,1)$; the universal upper bound from
+Theorem~\ref{thm:upper} applies throughout. The same constructions
+obey a strict budget if the allowed budget is strictly larger than
+their construction cost; in particular the original three-fiber
+rule works strictly above $2/3$.
+\item For $n\ge3$, determine unrestricted existence of anonymous
+non-excludable weak-DSIC rules with pointwise positivity under
+a strict budget, and of rules with positive normalized ratio
+under a weak budget. Neither the triple-overlap failure nor the
+fiber-local barrier decides these questions. Beyond $k\le n+1$,
+the barrier excludes omit-one at $k=n+2$ and imposes a budget floor
+on larger fibers, but does not rule out larger variable-count
+tables or rules coupling choices across fibers.
 \end{enumerate}
 
 \begingroup
