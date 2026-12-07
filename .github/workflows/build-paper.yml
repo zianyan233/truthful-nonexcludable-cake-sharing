@@ -1,0 +1,38 @@
+name: Build Paper PDF
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - paper/main.tex
+      - paper/references.bib
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile paper with TeX Live
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Verify TeX log for undefined references or citations
+        run: |
+          grep -E "Output written on main\.pdf" paper/main.log
+          if grep -E "There were undefined references|Citation .* undefined|Reference .* undefined" paper/main.log; then
+            echo "Found undefined references or citations in paper/main.log"
+            exit 1
+          fi
+
+      - name: Upload built PDF and log
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: |
+            paper/main.pdf
+            paper/main.log
