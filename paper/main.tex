@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\Udom}{\mathcal U}
+\newcommand{\length}[1]{\lvert #1\rvert}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\pref}{\operatorname{pref}}
+
+\title{Non-Excludable Truthful Cake Sharing Beyond Position-Obliviousness\\
+\large Polynomial-Time Realization, Strictness Boundaries, and Welfare Separation}
+\author{Yuanhongde Wang}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can two agents truthfully select a public piece of cake of arbitrarily
+small budget while each receives positive utility? We give a deterministic
+anonymous mechanism for every budget in $(0,1)$ and an exact
+polynomial-time implementation for rational input. The construction uses
+a report-independent dyadic tree of windows and a charge on common cake
+outside the windows. Strict dominant-strategy truthfulness is impossible
+at every budget below one. The supremal worst-case utilitarian
+approximation is one, whereas the worst-case egalitarian approximation
+of every deterministic truthful mechanism is bounded away from one at
+each fixed budget. A three-fiber rule guarantees an egalitarian factor
+of $1/2$ above budget $2/3$ and at equality with a weak budget. An
+exact-support extension gives individual truthfulness for agents whose
+true types have no positive-measure overlap with two opponents at once.
+\end{abstract}
+
+\section{Introduction and literature context}
+
+In cake sharing, agents approve portions of a divisible good and a
+mechanism selects one public subset. MathOverflow question
+386375 asks whether a symmetric rule can select a finite union of
+intervals of length below $1/10000$, give each agent positive utility,
+and make truth a maximizer of utility for every opposing report
+\cite{mo386375}. The Lean construction from Open Math Agents
+\cite{oma386375} answers affirmatively. Its small windows make exclusive
+utility available on every positive-length demand. The length of
+common cake outside the windows controls how much exclusive cake
+the rule can select.
+
+Bei, Lu, and Suksompong's Theorem~6.2
+\cite{bei2022,bei2025} rules out a positive uniform normalized
+egalitarian guarantee without blocking when truthfulness, Pareto
+optimality, and position obliviousness are imposed together.
+Position obliviousness makes the utility vector a function of the
+lengths of the exact support cells. Their Definition~4.1 normalizes
+each utility by the agent's total approved length. Here we distinguish
+positivity on each profile from uniform approximation to the
+instance-optimal minimum of the raw utilities. Our constructions
+use fixed spatial priorities and permit budget slack. In particular,
+the three-fiber rule gives a positive normalized guarantee as well
+as an approximation to the instance optimum. Allowing location to
+affect utilities and dispensing with Pareto optimality takes the
+constructions outside the hypotheses of Theorem~6.2.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+Result & Guarantee and scope \\
+\midrule
+Baseline & Kernel-checked affirmative answer to MO~386375 at
+$\varepsilon=1/10000$ (Section~\ref{sec:baseline}).\\
+T1 & Anonymous, positive, weakly truthful strict-budget rule with exact
+polynomial bit complexity on rational inputs (Theorem~\ref{thm:t1}).\\
+T3 & Both strict incentive variants are impossible below budget one
+(Theorem~\ref{thm:t3}).\\
+T4 & The baseline has both welfare infima zero. The buffered scan
+approaches utilitarian optimality, and a universal upper bound
+excludes egalitarian optimality. The three-fiber rule has sharp
+factors $2/3$ and $1/2$ for its own outcomes
+(Section~\ref{sec:welfare}).\\
+T2/GSP & The regulated rule is individually truthful under
+\eqref{eq:H}. Triple overlaps defeat independent cell caps, and two
+agents can jointly gain even on the restricted domain
+(Section~\ref{sec:multi}).\\
+\bottomrule
+\end{tabular}
+\caption{Main results.}
+\label{tab:results}
+\end{table}
+
+\section{Model and preliminaries}
+
+Let $I=[0,1]$ and let $\Udom$ consist of the nonempty finite unions of
+closed nondegenerate subintervals of $I$. Write $\length{D}$ for Lebesgue
+measure. A deterministic rule $f\colon\Udom^n\to\Udom$ is
+\emph{non-excludable} when every agent has access to the entire public
+outcome $Y$. An agent of type $A$ obtains $u_A(Y)=\length{A\cap Y}$,
+independently of what that agent reported. Anonymity means invariance
+of the output set under permutations of the reports. We impose the
+strict budget $\length{Y}<\varepsilon$, where $0<\varepsilon<1$, and
+specify explicitly when a statement uses the weak budget
+$\length{Y}\le\varepsilon$. Pointwise positivity means
+$u_{A_i}(f(A_1,\ldots,A_n))>0$ for every $i$ and every profile.
+
+Weak dominant-strategy incentive compatibility (DSIC) requires
+\[
+u_A(f(A,B))\ge u_A(f(X,B))\qquad(A,B,X\in\Udom)
+\]
+for the first of two agents, with the analogous inequality for each
+agent against fixed opponents. Measure-strict DSIC (T3a) requires
+strict inequality whenever $\length{A\triangle X}>0$, and set-strict
+DSIC (T3b) whenever $A\ne X$.
+
+Calculations with finite interval sets ignore endpoints. The operator
+$\pref(D,z)$ takes the leftmost $\min(z,\length{D})$ units of $D$
+for $z\ge0$, taking the empty set at zero. At output we discard
+zero-length components, close positive-length components, and merge
+touching or overlapping intervals. This prescription preserves
+all utilities and gives a unique closed representative for any
+finite interval set modulo null sets with positive length.
+
+For two agents define utilitarian and egalitarian welfare by
+\[
+  U(Y)=u_A(Y)+u_B(Y),\qquad E(Y)=\min(u_A(Y),u_B(Y)).
+\]
+Let $U_\varepsilon^*$ and $E_\varepsilon^*$ be their optima under
+the weak budget. Write
+$c=\length{A\cap B}$, $a=\length{A\setminus B}$,
+$b=\length{B\setminus A}$, and $d=\min(\varepsilon,c)$. Then
+\begin{align}
+U_\varepsilon^*
+  &=2d+\min(\varepsilon-d,a+b)
+    =\min(\varepsilon,c)+\min(\varepsilon,\length{A\cup B}),\label{eq:util}\\
+E_\varepsilon^*
+  &=d+\min\bigl((\varepsilon-d)/2,a,b\bigr).\label{eq:egal}
+\end{align}
+At a fixed common take $h$, the maximum egalitarian value is
+$h+\min((\varepsilon-h)/2,a,b)$, attained by equal exclusive takes.
+It is nondecreasing in $h$. The utilitarian counterpart
+$2h+\min(\varepsilon-h,a+b)$ is also nondecreasing. Prefixes attain
+the required lengths, and the optima are positive even for disjoint
+reports. Trimming an optimal outcome by arbitrarily small positive
+length gives the same suprema for the strict budget. We use the
+infimum of $U/U_\varepsilon^*$ or $E/E_\varepsilon^*$ over profiles
+as a rule's worst-case approximation ratio.
+
+\subsection{The Lean baseline}
+\label{sec:baseline}
+
+Set $R=1/100000$. Enumerate the rationals by a surjection from the
+nonnegative integers. Starting at the $n$th rational in that enumeration,
+place a rightward window $W_n$ of width $R/2^{n+1}$ and restrict
+measure to $I$. The pool $P=\bigcup_n W_n$ has length at most $R$.
+For $C=A\cap B$, select $\min(2R,\length{C})$ from $C$. From each
+exclusive report part $S$ select at most
+\[
+q(C)=\pos{R-\length{C\setminus P}}/2
+\]
+within one window maximizing $\length{S\cap W_n}$. Select the
+smaller of this quota and the overlap. A positive maximum is attained
+because the widths tend to zero. Density gives positive overlap
+on every interval of positive length.
+
+If the quota is positive, $\length{C}\le\length{C\setminus P}+R$
+and the two quotas bring total spending to at most $2R$. If the
+quota vanishes, the common cap supplies the same bound. With positive
+common length both agents benefit from the common slice. Otherwise both
+have a positive quota and a positive window overlap. For DSIC, a
+truthful common length of at least $2R$ already gives utility $2R$.
+In the other case, a deviation can gain outside the opponent's
+report only through one window, at a quota that rises by at most
+half the length of hidden common cake outside $P$. That hidden
+cake is lost in the public outcome. The fixed window maximum
+bounds true exclusive utility even if the deviator changes windows.
+This argument counts accessible cake from both reports, including
+the opponent's exclusive selection. The Lean file implements the
+slices and interval representatives by classical choice and proves
+the affirmative conclusion through \texttt{OMA.disproof}.
+
+\section{Explicit deterministic polynomial-time realization}
+
+\begin{theorem}[T1]
+\label{thm:t1}
+For every $\varepsilon\in(0,1)$ there is a deterministic anonymous
+non-excludable rule on $\Udom^2$ satisfying the strict budget,
+pointwise positivity, and weak DSIC. For rational endpoints and
+rational budget the rule returns rational endpoints in polynomial
+bit time.
+\end{theorem}
+
+\subsection{A fixed dyadic tree}
+
+Let $K$ be the least nonnegative integer with
+$2^{-K}\le\varepsilon/16$, and set
+$\rho_d=2^{-K-d}$ and $p=\sum_{d\ge0}\rho_d=2^{1-K}$.
+A live cell $[a,b]$ at depth $d$ has length $L=b-a>0$ and
+emits a closed window $[u,v]$ of width $w=\rho_d L$.
+Its positive-length children are $[a,u]$ and $[v,b]$, ordered left
+then right. Start at $I$ and use its midpoint $z=(a+b)/2$.
+
+At even depths center the window at $z$. At odd depths let
+$Q_d=2^{\lfloor d/4\rfloor}$. Target the unique rational $c_0$
+in $(a,b)$ with reduced denominator at most $Q_d$ if it exists,
+and otherwise target $z$. Round the target down on the dyadic
+mesh $1/(4\operatorname{den}(w))$, subtract $w/2$, and clamp the
+result to $[a,b-w]$ to get $u$. Here $\operatorname{den}(w)$ is
+the positive reduced denominator. The rounding error is less than
+$w/4$, and clamping keeps the interior target strictly inside the
+window. Set $v=u+w$.
+
+An even-depth split halves the length at least, so a depth-$d$
+cell has length at most $2^{-\lceil d/2\rceil}$. At odd $d$ this
+is strictly below $1/Q_d^2$, the minimum separation of distinct
+rationals with denominators at most $Q_d$. A candidate $r/s$
+therefore satisfies
+\[
+  \length{z-r/s}< L/2 < 1/(2Q_d^2)\le 1/(2s^2).
+\]
+Legendre's continued-fraction criterion places $r/s$ among the
+convergents of $z$. To recall the criterion, the two finite
+continued fractions of $r/s\in(0,1)$ give preceding denominators
+$s'$ and $s-s'$. Appending a complete quotient greater than one
+gives intervals on opposite sides of $r/s$ with lengths
+$1/(s(s+s'))$ and $1/(s(2s-s'))$, by the determinant identity
+for consecutive convergents. Both exceed $1/(2s^2)$, so every
+point in the indicated neighborhood has $r/s$ as a convergent.
+The midpoint itself qualifies when it equals $r/s$. We use
+Euclidean division up to the first denominator exceeding $Q_d$
+and test membership in the open cell exactly.
+
+The pool $P$ is the union of the tree windows. The windows have
+disjoint interiors and total length at most $p$. Define
+\[
+ \Pi_d=\prod_{j<d}(1-\rho_j),\qquad s_0=\lim_{d\to\infty}\Pi_d
+ \ge 1-p>1/2,\qquad
+ \lambda(D)=\frac{\length{D\setminus P}}{2s_0}.
+\]
+In a depth-$d$ cell the surviving length after all splits is
+$L\prod_{j\ge d}(1-\rho_j)=Ls_0/\Pi_d$, because every live cell
+at the same depth loses the same proportion. Thus the infinite
+product cancels in the normalized charge of every full cell:
+\begin{equation}
+ \lambda([a,b])=\frac{L}{2\Pi_d},\qquad
+ \tfrac12\length{D\setminus P}\le\lambda(D)\le\length{D\setminus P}.
+ \label{eq:charge}
+\end{equation}
+
+\subsection{Rule, budget, and incentives}
+
+For a finite interval set $S$ let $V(S)$ be the maximum of
+$\length{S\cap W}$ over the tree windows. Section~\ref{sec:finite}
+proves existence and gives the search. Resolve positive ties by
+depth and then by lexicographic address. Set $t=\varepsilon/8$,
+$H=2t+p$, and $r(C)=\pos{t-\lambda(C)}$. If $r(C)=0$, output
+$\pref(C,H)$. Otherwise take all of $C$ and from each exclusive
+part $S$ take $\pref(S\cap W,r(C))$ for its maximizing window $W$.
+A null exclusive part gets an empty slice. Return the canonical
+representative of the union.
+
+Swapping reports fixes $C$ and interchanges the exclusive
+selections, giving exact anonymity. When $r(C)>0$, only common
+cake can contribute outside $P$ and its length there is
+$2s_0\lambda(C)<2t$. The total output length is at most $H$ in
+either branch, and $H\le3\varepsilon/8<\varepsilon$. If $C$ has
+positive length, both agents get a positive common slice. If $C$
+is null, both exclusive sets have positive length, $r(C)=t>0$,
+and each receives a positive window slice. This establishes
+positivity and membership in $\Udom$.
+
+For DSIC, fix true type $A$, opponent $B$, and alternative $X$.
+Set $C'=X\cap B$, $S=A\setminus B$, and
+$\ell=\length{(C\setminus C')\setminus P}$. If truth uses the
+common-only branch with $\length C\ge H$, it yields utility $H$,
+which bounds the length of any output. Otherwise truth yields
+$\length C+\min(V(S),r(C))$. A common-only deviation yields
+at most $\length C$, since its output lies in $B$ in measure.
+In a deviation with positive quota, true utility inside $B$
+is at most $\length C-\ell$. Hidden common cake outside $P$
+is absent from the reported common set and both exclusive slices.
+Outside $B$ the deviator can get at most $\min(V(S),r(C'))$ in
+true utility, because only the deviator's own single-window slice
+can contribute. By \eqref{eq:charge},
+\[
+  \lambda(C)-\lambda(C')\le\lambda(C\setminus C')\le \ell,
+  \qquad r(C')\le r(C)+\ell.
+\]
+Clipping by $V(S)$ allows a gain of at most $\ell$, which is
+covered by the inside loss. Anonymity gives the second inequality
+for the other agent.
+
+\subsection{Exact evaluation and complexity}
+\label{sec:finite}
+
+Write $F(x)=\lambda([0,x])$. The charge of a finite interval
+union is the sum of $F(b)-F(a)$ over components. For a prefix,
+walk down the tree from the root and accumulate the charge of
+each complete left child passed, using \eqref{eq:charge} at its
+depth. At a window stop, as its charge is zero. At a cell
+boundary add the full cell charge if the endpoint is its right
+edge and return the accumulated sum. Carry $\Pi_d$ by one
+multiplication per descent. For an interior rational endpoint with
+denominator $q$, at the first odd depth with $Q_d\ge q$ the walk
+either has reached a window or a boundary, or targets the endpoint.
+Hence the charge walk has depth $D_\lambda=O(1+\log q)$.
+
+For the window search let $\delta$ be the length of the widest
+component of $S$. Define
+\begin{gather*}
+ D=2(\lceil\log_2(1/\delta)\rceil+2),\qquad
+ E_d=d(K+2)+d(d-1)/2,\\
+ \gamma=\min\bigl(\delta/2,2^{-(E_D+K+D)}\bigr).
+\end{gather*}
+A depth-$d$ cell has endpoints with dyadic denominator exponent
+at most $E_d$, since the window construction increases that
+exponent by at most $K+d+2$. Every window at depth at most $D$
+has width at least $2^{-(E_D+K+D)}$. If the midpoint of the
+widest component belongs to a shallower window, the intersection
+has measure at least $\gamma$. Otherwise the depth-$D$ live cell
+containing it has length at most $\delta/4$ and its window is
+inside the component. This yields positive overlap of at least
+$\gamma$ in either case. Windows deeper than
+$N(S)=\max(D,\lceil\log_2(1/\gamma)\rceil)$ have width less than
+$\gamma$. The maximum is therefore attained within the cutoff.
+
+Visit cells with positive restricted demand up to that depth.
+Score their windows and update the best record. Skip a cell
+if its window width is strictly below the current best overlap.
+Stop branching when a cell is fully covered, since its own window
+then scores its full width and all descendants are narrower.
+Use the fixed record order for ties regardless of traversal order.
+
+Let $m$ count input intervals and let $b$ bound numerator and
+denominator bit lengths, including the public budget. Then $K=O(b)$.
+Distinct input endpoints have gap at least $2^{-2b}$, so the
+maximum exclusive cutoff $N$ is $O(b^2)$. Sorting costs
+$O(m\log(m+1))$ comparisons. In a search, only partially covered
+cells have explored children, and each such cell has a demand
+boundary in its interior. The overlay of live cells and demand
+components has $O(m)$ pieces per level. At depth $d$, finding a
+window costs $O(d+1)$ arithmetic operations, as the convergent
+denominators grow at least at Fibonacci rate every two steps.
+Over $O(m)$ charge walks and at most two searches the operation
+bound is
+\[
+ O\bigl(m\log(m+1)+m(1+D_\lambda)^2+m(1+N)^2\bigr).
+\]
+Equivalently it is $O(m\log(m+1)+m\widehat N^2)$ for
+$\widehat N=1+\max(N,D_\lambda)=O(b^2)$.
+
+For the bit bound, charge terms through depth $j$ share a
+denominator dividing a dyadic factor times
+$\prod_{i<j}(2^{K+i}-1)$, by the product formula for $\Pi_j$.
+Scores and prefixes also use denominators from input endpoints
+and the budget. This gives a conservative operand length of
+$L_*=O(mb+\widehat N(K+\widehat N))$ bits, including tree endpoints
+and Euclidean data. Schoolbook rational arithmetic and reduction
+cost at most $O(L_*^3)$ per operation, giving a deterministic
+polynomial bit bound. The outcome uses $O(m)$ components.
+
+The rule and correctness proof also hold for real inputs.
+Exact real evaluation of the charge can use a fixed CDF primitive.
+A charge walk for an arbitrary real can remain in the survivor
+set, although the remaining uncertainty after depth $d$ is bounded
+by $2^{-\lceil d/2\rceil}$. The rational encoding is what gives
+exact threshold decisions and the stated bit bound.
+
+Spatial dependence is already visible on disjoint profiles. One
+short demand fits inside the root window and, with length below
+$t$, receives all of it. A demand of the same length occupying
+half of a sufficiently deep live cell receives at most $2\rho_d$
+times its length. The other demand can be held fixed and disjoint
+from both locations. The exact arithmetic checks appear in
+Section~\ref{sec:verification}.
+
+\section{Strict incentive boundaries}
+
+\begin{theorem}[T3]
+\label{thm:t3}
+Fix an opposing report $B$. Under any budget
+$\length{f(A,B)}\le\varepsilon<1$ with outcomes in $\Udom$,
+both measure-strict and set-strict DSIC are impossible.
+\end{theorem}
+\begin{proof}
+Let $S=f(I,B)$ and take true type $S$, which is admissible.
+Reporting $I$ gives $u_S(f(I,B))=\length S$, the maximum possible
+utility of type $S$.
+Since $\length{I\triangle S}=1-\length S>0$, either strictness
+condition would require truth to give more.
+\end{proof}
+
+On $\Udom$ the two strictness requirements are equivalent.
+If $A\ne X$, choose a point in one set outside the other. Closedness
+of the second set gives a neighborhood avoiding it, and a
+nondegenerate component of the first set supplies positive measure
+in that neighborhood even at an endpoint. Thus
+$\length{A\triangle X}>0$. The converse is immediate.
+
+\section{Welfare separation}
+\label{sec:welfare}
+
+\subsection{The baseline has both worst-case ratios zero}
+
+For the rule of Section~\ref{sec:baseline}, fix $N$ and remove
+the closures of the first $N$ windows. Each half of $I$ retains
+at least $1/2-R>1/4$ outside these windows. Cut finite closed
+unions $A_N,B_N$, each of length $1/4$, from the remaining parts
+of the two halves, trimming near boundaries to keep the demands
+disjoint. Only windows of width at most $R/2^{N+1}$ can contribute.
+The benchmarks on these profiles are
+$\min(\varepsilon,1/2)$ and $\min(\varepsilon/2,1/4)$, respectively.
+The utilitarian outcome is at most twice the largest remaining
+width, and the egalitarian outcome is at most that width. Hence
+both ratios have infimum zero, approached on disjoint demands
+of fixed positive length. The argument uses only the width
+schedule and works for any enumeration in the Lean baseline.
+
+\subsection{The buffered common-first scan}
+
+\begin{theorem}[T4, utilitarian guarantee]
+\label{thm:scan}
+For every $\varepsilon,\eta\in(0,1)$ there is a deterministic anonymous
+non-excludable rule satisfying weak DSIC, pointwise positivity, and the
+strict budget, with $U\ge(1-\eta)U_\varepsilon^*$ on every profile.
+It can have worst-case utilitarian ratio exactly $1-\eta$ and
+worst-case egalitarian ratio zero.
+\end{theorem}
+
+\begin{proof}
+Put $k=(1-\eta)\varepsilon$, choose
+$0<r<\min((\varepsilon-k)/2,1-\varepsilon)$, and let $K=k+2r$.
+Use fixed dense windows as in the baseline, with widths
+$r/2^{j+1}$ and pool $P$ of length at most $r$. Let $V(D)$
+be the maximum window overlap, at most $r/2$, with ties resolved
+by index. Write $C=A\cap B$, $c=\length C$, $J=A\cup B$,
+$D=A\setminus B$, and $m=\length{C\setminus P}$. Subscripts
+$L_s,R_s$ restrict a set to $[0,s]$ and $(s,1]$ respectively. Define
+\[
+ G(s)=\length{J_{L_s}}+\length{(C\setminus P)_{R_s}},
+ \qquad q(m)=\min\{r/2,\pos{k+r-m}/2\}.
+\]
+The increment of $G$ over an interval is its intersection length
+with $J\setminus(C\setminus P)$, so $G$ is continuous and
+nondecreasing with $G(0)=m$ and $G(1)=\length J$.
+
+If $c\ge K$, take $\pref(C,K)$. Otherwise take cutoff $t=0$
+when $m>k$, or the largest $t$ with $G(t)\le k$ when $m\le k$.
+Select $J_{L_t}\cup C$ and from each exclusive suffix select a
+prefix of its best window overlap with quota $q(m)$.
+The output has a canonical closed representative. It is anonymous
+and lies in the reported union in measure. If $m\le k$, total length
+in the scan branch is at most $G(t)+r+2(r/2)\le K$.
+If $m>k$ and $c<K$, the length is at most $c+2q(m)$, which is
+below $K$ if $q(m)=0$ and at most $m+r+k+r-m=K$ otherwise.
+Thus spending is at most $K<\varepsilon$. Positive common cake
+serves both agents. With null common cake, any agent receiving
+nothing from the prefix has positive exclusive suffix demand
+and a positive window slice because $q(0)=r/2$.
+
+Fix true $A$, opponent $B$, and substitute report $X$. A saturated
+truthful profile earns $K$, a global upper bound. A saturated
+deviation yields at most $c$ since its output lies in $B$, and
+an unsaturated truth includes all of $C$. Consider two unsaturated
+profiles. Write primes for deviating quantities and $s=t'$.
+Define the truthful utility envelope at a hypothetical cutoff $v$ by
+\[
+ H(v)=c+\length{D_{L_v}}+V(D_{R_v}).
+\]
+Moving the cutoff from $u$ to $v\ge u$ lowers the window maximum by at
+most $\length{D\cap(u,v]}$, since each individual window obeys
+that bound. Therefore
+\begin{equation}
+ 0\le H(v)-H(u)\le \length{D\cap(u,v]}\le G(v)-G(u).
+ \label{eq:scan-h}
+\end{equation}
+At cutoff $s$ let $\ell$ be the true exclusive prefix length
+hidden by $X$ plus the true common suffix length outside $P$
+hidden by $X$. The deviating outcome misses both, and its true
+exclusive suffix utility is at most $V(D_{R_s})$. Its total
+true utility is at most $H(s)-\ell$. These two losses are also
+the only possible decreases in the summands of $G$ at the same
+cutoff, so $G(s)-G'(s)\le\ell$.
+
+If $m\le k$, truth earns $H(t)$ because the quota is $r/2$.
+A deviation with $s\le t$ is bounded by $H(t)$ by
+\eqref{eq:scan-h}. If $s>t$, continuity gives $G(t)=k$, and
+$s>0$ implies $G'(s)\le k$. The deviating payoff is bounded by
+$H(t)+G'(s)-k\le H(t)$.
+If $m>k$, truth earns $T=c+\min(V(D),q(m))$ at $t=0$.
+For $s>0$ the same bounds give $H(s)-\ell\le H(0)+k-m\le T$,
+since $H(0)-T\le r/2-q(m)\le(m-k)/2$. For $s=0$, let
+$h=\length{(C\setminus P)\setminus X}$. Then $m-m'\le h$ and
+$q(m')\le q(m)+h/2$ by the monotonicity and Lipschitz bound
+of the quota. The deviating common utility is at most $c-h$
+and exclusive utility at most $\min(V(D),q(m'))$, so the deviation
+also gives at most $T$. This covers all misreports.
+
+The output $Y$ selects at least $\min(k,c)$ common length
+and has length at least $\min(k,\length J)$. Saturation gives
+length $K>k$, and when $m>k$ all common cake is already longer
+than $k$. Otherwise either $t=1$ or all the length $G(t)=k$
+counted by the scan is included in $Y$. Since $Y\subseteq J$
+in measure, \eqref{eq:util} gives
+\[
+ U(Y)=\length Y+\length{Y\cap C}
+ \ge U_k^*\ge (k/\varepsilon)U_\varepsilon^*.
+\]
+For the infima fix $B=[0,k]$ and take $A$ of fixed length
+$\varepsilon-k$ separated to its right. After deleting any first
+$N$ windows, more than $\varepsilon-k$ of that right-hand region
+remains, since $1-k-r>\varepsilon-k$. Choose $A$ from the
+remainder as in the baseline example. The scan fills its initial
+budget with $B$, leaving $A$ only a window slice of length at most
+$r/2^{N+1}$. Both demands fit in the benchmark budget. The benchmarks
+are $\varepsilon$ and $\min(k,\varepsilon-k)$, and as $N$ grows
+the two ratios approach $k/\varepsilon$ and zero.
+\end{proof}
+
+Thus over all anonymous positive weak-DSIC rules with strict
+budget, $\sup_f\inf_{A,B} U/U_\varepsilon^*=1$ for every budget.
+Every strict-budget rule has ratio below one on the full/full profile.
+
+\subsection{A universal egalitarian upper bound}
+
+\begin{theorem}[T4, egalitarian upper bound]
+\label{thm:upper}
+Let $f\colon\Udom^2\to\Udom$ be a deterministic, non-excludable
+two-agent rule satisfying weak DSIC. Under the weak budget
+$\varepsilon\in(0,1)$ its worst-case egalitarian approximation
+$\alpha$ satisfies
+\[
+ \alpha\le \max\{2(\sqrt{2}-1),\,2\varepsilon/(1+\varepsilon)\}<1.
+\]
+\end{theorem}
+
+\begin{proof}
+Start with complementary closed halves and let $Y$ be the
+outcome. Call the less served half $A$ and the other $B$, retaining
+their original agent positions. Set $x=u_A(Y)\le z=u_B(Y)$,
+so $x+z=\length Y$ and $x,z\ge\alpha\varepsilon/2$. Replace
+$B$ by $B'=B\cup Y$ and let $Z$ be the new outcome. This is an
+admissible type and could obtain all of $Y$ by reporting $B$.
+By DSIC, $\length{Z\cap B'}\ge x+z$. Since
+$\length{A\cap B'}=x$, this gives $u_A(Z)\le\varepsilon-z$.
+The new benchmark from \eqref{eq:egal} is
+$\min(1/2,(\varepsilon+x)/2)$, using the exclusive lengths
+$1/2-x$ and $1/2$ and $x\le\varepsilon/2$. Consequently
+\[
+ \varepsilon-\alpha\varepsilon/2
+ \ge\alpha\min\bigl(1/2,\varepsilon(1+\alpha/2)/2\bigr).
+\]
+If $1/2$ realizes the minimum, then
+$\alpha\le2\varepsilon/(1+\varepsilon)$. Otherwise
+$\alpha^2+4\alpha-4\le0$, giving $\alpha\le2(\sqrt2-1)$.
+\end{proof}
+
+The theorem applies with arbitrary spatial dependence and without
+Pareto optimality, anonymity, or minimum spending.
+
+\subsection{A three-fiber Condorcet omission rule}
+
+\begin{theorem}[T4, high-budget guarantee]
+\label{thm:fiber}
+For $2/3\le\varepsilon<1$ there is a deterministic anonymous
+positive weak-DSIC rule with worst-case ratios $2/3$ for
+utilitarian welfare and $1/2$ for egalitarian welfare.
+Its output has length $2/3$, so the budget is strict for
+$\varepsilon>2/3$ and weak at equality.
+\end{theorem}
+
+\begin{proof}
+For each $t\in[0,1/3)$ consider the labeled points
+$t,t+1/3,t+2/3$. The local outcome keeps two labels.
+Each agent's acceptable omissions are the labels that agent
+does not approve. All acceptable omissions yield the same
+local utility, one more than an unacceptable omission when
+both classes are nonempty.
+
+For two acceptable-omission ballots $S,T$, omit the least
+common label when $S\cap T\ne\varnothing$. If one ballot is
+empty, omit the least label in the other, using $0$ if both are
+empty. Otherwise the ballots are disjoint and nonempty.
+Use the cycle in which $i+1$ modulo three beats $i$. For two
+singletons omit the winner of their contest. For a singleton
+$\{i\}$ and a two-label ballot, omit the label beating $i$.
+
+The local rule is symmetric. An agent with an empty or full
+acceptable-omission ballot is indifferent. A two-label ballot
+always obtains an acceptable omission. A singleton $\{i\}$
+against the empty ballot obtains $i$. Against a two-label or
+full ballot it obtains $i$ whenever that ballot contains $i$.
+Against a two-label ballot lacking $i$, every report yields
+an omission in that opponent ballot. Against $\{j\}$, the
+only possible omissions under any report are $j$ and the
+label beating $j$, and a singleton $\{i\}$ obtains $i$
+whenever $i$ is one of these. Thus every ballot is weakly
+truthful. Integrating these pointwise comparisons gives DSIC
+against every finite interval-union deviation. Translated report
+endpoints partition the parameter interval into finitely many
+constant-ballot intervals. Closing the selected positive-length
+pieces gives an admissible public outcome of length $2/3$.
+
+A one-label approval always survives, and an agent approving
+two or three labels retains at least half. Hence
+$u_A(Y)\ge\length A/2$ for each agent, giving positivity and
+$E(Y)\ge E_\varepsilon^*/2$. The omitted label has minimum
+approval count in each fiber: the intersection case omits a
+label with zero approvals, and disjoint nonempty ballots allow
+a label with one approval. With an empty ballot the same minimum
+follows by inspecting the other ballot. Therefore the retained
+approval count is at least two thirds of the total, and
+$U(Y)\ge(2/3)U_\varepsilon^*$.
+
+For sharpness choose a short parameter interval of length $h$
+with $3h<\varepsilon$, and let both agents approve all three labels
+there and nothing elsewhere. All approved cake fits and the
+rule keeps exactly two thirds of it. For the egalitarian example
+use approvals $\{0,1\}$ and $\{1,2\}$ over the same parameter
+interval. The omission is $0$ or $2$, yielding minimum utility
+$h$ against optimum $2h$.
+\end{proof}
+
+\section{Multi-agent extensions and coalition deviations}
+\label{sec:multi}
+
+For $n\ge2$, set $r=\min(1/16,\varepsilon/2^{n+2})$ and
+$c=2r$. Use a fixed enumeration $a_j$ of the dyadics in $[0,1)$
+without repetition. Put a half-open window $W_j$ of width
+$r2^{-j-1}$ to the right of $a_j$, truncating at $1$. The pool
+$P=\bigcup_jW_j$ has length at most $r$. Let $v(D)$ be the
+maximum window overlap with $D$, breaking ties by index.
+Every positive-length interval has positive overlap and a
+positive maximum is attained by the vanishing width bound.
+
+Write $E_S$ for the cell where the exact set of reporters is
+$S\subseteq\{1,\ldots,n\}$. For each agent $i$ put
+\[
+ B_i=\bigcup_{j\ne i}A_j,\qquad
+ m_i=\length{(A_i\cap B_i)\setminus P},\qquad q_i=\pos{r-m_i}/2 .
+\]
+Select the prefix of length at most $c$ in each cell with
+$|S|\ge2$. In $E_{\{i\}}$ take a prefix from its best window
+of length $\min(q_i,v(E_{\{i\}}))$. Take nothing from
+$E_\varnothing$ and canonicalize the union.
+
+This rule is anonymous because permutations only relabel the
+cells and quotas. At most $2^n-1$ nonempty support sets contribute
+at most $c$ each, so spending is below $\varepsilon$. An agent
+with positive overlap in a multilateral cell benefits from that
+cell's prefix. An agent without such overlap has $q_i=r/2$
+and gets positive utility from a singleton window. These
+properties hold on every profile.
+
+\begin{theorem}[Restricted T2]
+\label{thm:t2}
+Against arbitrary opposing reports, an agent $i$ of true type
+$A$ satisfying
+\begin{equation}
+ \left|A\cap\bigcup_{\substack{j<k\\j,k\ne i}}
+                  (A_j\cap A_k)\right|=0
+ \tag{H}\label{eq:H}
+\end{equation}
+maximizes utility by reporting truthfully, over all reports in
+$\Udom$. In particular, all agents satisfy the incentive guarantee
+on any true profile with no positive-measure triple overlap.
+\end{theorem}
+
+\begin{proof}
+Fix the opponents and let $D_0$ be where none claims and $D_j$
+where exactly opponent $j$ claims. Set $C_j=A\cap D_j$,
+$V=v(A\cap D_0)$, and let $X$ denote the deviation.
+Condition \eqref{eq:H} means the $D_0,D_j$ exhaust $A$ in
+measure. The truthful utility is
+$\min(q_i,V)+\sum_{j\ne i}\min(c,\length{C_j})$.
+Under the deviation let $y_0$ and $y_j$ be true utility on
+$D_0$ and $D_j$. Use primes for the deviating quotas.
+Then $y_0\le\min(q_i',V)$ because only the deviator can cause
+selection in $D_0$, within one window.
+
+For a fixed $j$, set $H_j=X\cap D_j$ and
+$h=\length{H_j\setminus P}$. The deviating outcome in $D_j$
+is bounded in length by $\min(c,\length{H_j})+q_j'$.
+Both new overlap masses are at least $h$, so
+$q_i'+q_j'\le\pos{r-h}$. If $h\ge r$ the quotas vanish.
+If $h<r$, use $\length{H_j}\le h+r$. In either case
+$y_j+q_i'\le c$. If any $\length{C_j}\ge c$, use this bound
+once to get $y_j+y_0\le c$. The other $y_k$ satisfy
+$y_k\le\min(c,\length{C_k})$ by containment and the same
+per-opponent bound. This proves the claim in this case.
+
+Otherwise truth takes every $C_j$ in full. Let
+$\ell_j=\length{(C_j\setminus P)\setminus X}$ and
+$\ell=\sum_{j\ne i}\ell_j$. Every hidden point counted by
+$\ell_j$ becomes singly reported and lies outside the pool,
+so $y_j\le\length{C_j}-\ell_j$. The old overlap mass satisfies
+$m_i-m_i'\le\ell$, because all old outside-pool overlap still
+claimed by $i$ remains shared. Thus $q_i'\le q_i+\ell/2$,
+and total utility changes by at most $\ell/2-\ell\le0$.
+The proof allows deviations that create triple overlap.
+\end{proof}
+
+\paragraph{Triple-overlap manipulation.}
+Set $A_1=A_2=A_3=[0,2c]$ and put any extra agents outside
+that interval. Truth selects length $c$ there. If agent~1
+reports only $[c,2c]$, two cells of length $c$ appear, with
+support $\{2,3\}$ and $\{1,2,3\}$ up to endpoints. Each is
+selected in full, doubling agent~1's utility to $2c$. The
+manipulation uses only the independently capped multilateral
+cells and persists under changes to singleton quotas.
+
+\paragraph{Group strategyproofness.}
+Weak GSP forbids a coalition deviation that strictly improves
+every member. Strong GSP also forbids weak improvement for
+all members with at least one strict improvement. The
+regulated rule fails both. Choose disjoint short closed
+intervals $I_1,I_2$ of total length at most $c$, each with
+positive length outside $P$. Such intervals exist around
+distinct density points of the positive-measure complement.
+Place other agents away from these intervals. At truth
+each of the two agents has access to its cake only inside
+$P$. If both report $I_1\cup I_2$, the pair cell fits under
+its cap and both agents obtain their full true demands.
+The two-agent witness stays on the restricted domain.
+
+On a known finite dyadic grid one can instead fix a positive
+window in every grid atom and select all claimed parts of the
+pool. Every truthful grid-aligned type already gets its
+entire pool intersection, hence attains its largest possible
+utility and the rule is strongly GSP. The finite pool leaves
+a gap that can contain a continuum type of zero utility.
+Using an infinite dense small pool in this same rule would
+return the entire pool on the full-cake profile. A dense pool
+of length below one cannot be a finite closed interval union.
+
+\section{Machine verification and reproducibility}
+\label{sec:verification}
+
+The baseline is \texttt{lean/MO386375.lean}, from Open Math Agents
+commit \texttt{a1a4c8936f99} \cite{oma386375}. The Lean~4 kernel
+checks \texttt{OMA.disproof}, and the proof file contains zero
+\texttt{sorry} placeholders. The file imports the problem statement
+and negates its type. The companion file
+\texttt{CakeSharingTheorems.lean} formalizes both impossibilities
+in Theorem~\ref{thm:t3} and the inequality in
+Theorem~\ref{thm:upper} using the closed-form benchmark
+\eqref{eq:egal}. Its upper-bound argument keeps the strategic
+agent's position fixed and requires weak DSIC in that position.
+The axiom checks report only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound} for these
+declarations and the baseline.
+
+The Python test suites use exact arithmetic with
+\texttt{fractions.Fraction} and integer masks on finite grids.
+The following counts use the invocations documented in the repository.
+\begin{itemize}
+\item \texttt{fuzz\_t1.py} checked 71,590 cases with zero
+violations of the tested properties. These include 59,582
+exhaustive five-atom cases across two budgets and 12,008
+randomized or targeted cases, including exact and near charge
+thresholds. The harness scores deviations for both agents
+against their true types using a separate endpoint-atom
+utility calculation.
+\item \texttt{verify\_bounds.py} passed 625 benchmark cases,
+512 local fiber profile/deviation triples, 63,383 feasible
+two-profile outcome pairs for the universal bound, and
+2,097,152 deviation comparisons for the buffered scan on a
+finite-window surrogate. It also checks the satiation witness
+and geometric window tails.
+\item \texttt{fuzz\_nplayer.py} used a 256-atom model and 100,000
+deviations per agent count. The table gives the restricted
+and unrestricted counts. Each rule also passed 4,348
+permutation checks at each agent count. The fixed-grid control
+had zero incentive violations. The constant-quota rule
+failed on 3,994, 2,209, and 1,264 of the restricted trials,
+respectively. The scripted triple witness
+gave $1/64\to1/32$, and both agents in the coalition witness
+gained from $1/32768$ to $1/128$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & \eqref{eq:H} trials & \multicolumn{2}{c}{Regulated failures}
+ & Constant-quota failures \\
+\cmidrule(lr){3-4}
+ & & All & On \eqref{eq:H} & All \\
+\midrule
+3 & 72,148 & 14,859 & 0 & 19,011 \\
+4 & 63,701 & 15,501 & 0 & 18,211 \\
+5 & 55,288 & 16,022 & 0 & 18,054 \\
+\bottomrule
+\end{tabular}
+\caption{Exact multi-agent tests, each row based on 100,000 deviations.
+Condition \eqref{eq:H} is assessed for the deviating agent's true type.}
+\label{tab:fuzz}
+\end{table}
+
+\paragraph{Disclosure on formal verification and AI assistance.}
+AI tools assisted the research, implementation, and manuscript
+drafting. The kernel-checked results reported here are the
+historical two-agent baseline at budget $1/10000$, both strict
+incentive impossibilities, and the universal egalitarian upper
+bound. The other results are given by mathematical proofs.
+Exact finite checks exercise implementations and examples on
+their stated input families.
+
+\section{Open problems}
+
+\begin{enumerate}
+\item For $n\ge3$, determine whether an anonymous non-excludable rule
+can satisfy weak DSIC, strict budget, and pointwise positivity on the
+unrestricted interval-union domain. The triple witness identifies a
+failure of independent caps on exact support cells.
+\item Determine the optimal worst-case egalitarian approximation.
+For $\varepsilon<2/3$ the universal upper bound holds and the
+existence of a positive lower bound is open here. For
+$\varepsilon>2/3$ the strict-budget optimum lies between $1/2$
+and the bound in Theorem~\ref{thm:upper}. At $\varepsilon=2/3$
+the same interval is proved for the weak-budget class. The
+sharp factors for the three-fiber rule leave open the optimum
+over all mechanisms, including the strict-budget case at equality.
+\end{enumerate}
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

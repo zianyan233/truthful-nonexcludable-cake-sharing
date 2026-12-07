@@ -1,0 +1,139 @@
+seed=386375 atoms=24 ticks_per_atom=32 eps=3/4 cap=1/8 r=1/16
+n=3 trials_per_rule=100000 coverage={'triple': 49369, 'all': 49369, 'withdraw': 37116, 'expand': 27624, 'mixed': 35260, 'permutation': 5883}
+  global {'dsic': 14727, 'positive': 15488, 'budget': 0, 'anonymous': 0}
+    first_dsic t=0 profile=3c5a9b,09cf99,864476 i=2 lie=32c33e out=00000b,001104/00000b,001404 u=11/256->17/384
+    first_positive t=15 profile=fffffe,01ff00,fffffc i=1 lie=012600 out=00001c,000002/00001c,000002 u=0->0
+  regulated {'dsic': 1393, 'positive': 26969, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=0001f0,0ff800,7fff00 i=2 lie=ca4a74 out=001900,000010/000070,000000 u=1/8->0
+    first_dsic t=25 profile=0003c0,007ff8,3ff000 i=1 lie=002f78 out=0001c0,000000/000340,001000 u=1/8->97/768
+  residual {'dsic': 7509, 'positive': 0, 'budget': 0, 'anonymous': 0}
+    first_dsic t=8 profile=6ceed1,af6ca7,75c6ba i=1 lie=886ca1 out=000013,00004c/000031,0000c2 u=65/768->11/128
+  pivotal {'dsic': 4018, 'positive': 19718, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=0001f0,0ff800,7fff00 i=2 lie=ca4a74 out=001900,000010/000070,000000 u=1/8->0
+    first_dsic t=25 profile=0003c0,007ff8,3ff000 i=1 lie=002f78 out=0001c0,000000/000340,001000 u=1/8->97/768
+  thresholds {'dsic': 10303, 'positive': 7710, 'budget': 0, 'anonymous': 0}
+    first_dsic t=5 profile=3673b1,cd845e,81eb60 i=0 lie=749ab9 out=000070,000803/008038,000103 u=65/768->11/128
+    first_positive t=30 profile=000092,00b700,390000 i=2 lie=ffffff out=000000,010102/000092,000001 u=1/768->0
+  multiplicity {'dsic': 0, 'positive': 35105, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=0001f0,0ff800,7fff00 i=2 lie=ca4a74 out=001900,000000/000070,000000 u=1/8->0
+  charged {'dsic': 9069, 'positive': 7710, 'budget': 0, 'anonymous': 0}
+    first_dsic t=25 profile=0003c0,007ff8,3ff000 i=1 lie=002f78 out=0381c0,000000/00d340,000000 u=1/8->5/24
+    first_positive t=30 profile=000092,00b700,390000 i=2 lie=ffffff out=190792,000000/000092,000000 u=1/8->0
+  buffered {'dsic': 0, 'positive': 10562, 'budget': 0, 'anonymous': 0}
+    first_positive t=15 profile=fffffe,01ff00,fffffc i=1 lie=012600 out=0000fc,000000/0000fc,000000 u=0->0
+  bands {'dsic': 0, 'positive': 18776, 'budget': 0, 'anonymous': 4429}
+    first_anonymous t=0 profile=3c5a9b,09cf99,864476 i=2 lie=32c33e out=86070b,000000/32070b,000000 u=5/24->1/8
+    first_positive t=4 profile=100800,100020,000180 i=0 lie=d0abb0 out=070707,000000/0707b0,000000 u=0->0
+  grid_control {'dsic': 0, 'positive': 0, 'budget': 0, 'anonymous': 0}
+n=4 trials_per_rule=100000 coverage={'triple': 59092, 'all': 41102, 'withdraw': 36967, 'expand': 27774, 'mixed': 35259, 'permutation': 5883}
+  global {'dsic': 18899, 'positive': 32887, 'budget': 0, 'anonymous': 0}
+    first_dsic t=5 profile=6575b3,28c844,8c0010,52b22d i=1 lie=327f05 out=000015,80004a/000015,08080a u=11/256->17/384
+    first_positive t=7 profile=fffff0,07ffc0,7fffc0,01fff8 i=1 lie=8e7358 out=000070,800008/000038,000000 u=1/24->0
+  regulated {'dsic': 1770, 'positive': 50895, 'budget': 0, 'anonymous': 0}
+    first_positive t=2 profile=bf4161,7f5990,9ad046,e74495 i=3 lie=615506 out=000015,000000/000046,000000 u=1/8->1/24
+    first_dsic t=69 profile=95a0a2,88435d,79903c,020cc0 i=0 lie=900020 out=00001c,000000/00001c,000080 u=0->1/768
+  residual {'dsic': 9076, 'positive': 0, 'budget': 0, 'anonymous': 0}
+    first_dsic t=10 profile=92f6d3,ca3241,2f3ab0,c63ade i=0 lie=823601 out=000013,000064/000051,000222 u=97/768->49/384
+  pivotal {'dsic': 7009, 'positive': 34415, 'budget': 0, 'anonymous': 0}
+    first_positive t=2 profile=bf4161,7f5990,9ad046,e74495 i=3 lie=615506 out=000015,000000/000046,000000 u=1/8->1/24
+    first_dsic t=8 profile=f1c7cf,55e2e8,e002bd,ec7484 i=2 lie=e00205 out=00000d,000000/00000d,000200 u=1/8->97/768
+  thresholds {'dsic': 12689, 'positive': 14684, 'budget': 0, 'anonymous': 0}
+    first_dsic t=5 profile=6575b3,28c844,8c0010,52b22d i=1 lie=327f05 out=000015,80004a/003015,08080a u=11/256->17/384
+    first_positive t=15 profile=3e003f,00f000,007ff8,00803f i=0 lie=2a0039 out=00003f,020040/000039,020042 u=193/768->65/384
+  multiplicity {'dsic': 0, 'positive': 47987, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=7ff800,000380,0000c0,0003fe i=3 lie=c7d47a out=0001c0,000000/0010c0,000000 u=1/8->1/12
+  charged {'dsic': 10337, 'positive': 14546, 'budget': 0, 'anonymous': 0}
+    first_dsic t=1 profile=7ff800,000380,0000c0,0003fe i=3 lie=c7d47a out=0039c0,000000/005bc0,000000 u=1/8->1/6
+    first_positive t=15 profile=3e003f,00f000,007ff8,00803f i=0 lie=2a0039 out=000038,000000/000038,000000 u=1/8->1/8
+  buffered {'dsic': 0, 'positive': 25582, 'budget': 0, 'anonymous': 0}
+    first_positive t=9 profile=0fc000,03ffff,1ff800,7fffc0 i=0 lie=0bc000 out=000fc0,000000/000fc0,000000 u=0->0
+  bands {'dsic': 0, 'positive': 17395, 'budget': 0, 'anonymous': 4929}
+    first_anonymous t=0 profile=adab1d,644d86,9b042c,01278a i=3 lie=46661c out=1f158d,000000/4f158d,000000 u=5/24->5/24
+    first_positive t=11 profile=000200,000e00,000c00,000a00 i=1 lie=000200 out=1c7e07,000000/1c72c7,000000 u=1/8->1/24
+  grid_control {'dsic': 0, 'positive': 0, 'budget': 0, 'anonymous': 0}
+n=5 trials_per_rule=100000 coverage={'triple': 62737, 'all': 33026, 'withdraw': 36685, 'expand': 28144, 'mixed': 35171, 'permutation': 5883}
+  global {'dsic': 20067, 'positive': 47975, 'budget': 0, 'anonymous': 0}
+    first_positive t=0 profile=7f071d,ac0a00,430f08,9aaee9,564a29 i=2 lie=ccccf1 out=000029,004044/000019,002004 u=1/24->1/24
+    first_dsic t=3 profile=2a0000,7d0000,4d0000,5e0000,180000 i=1 lie=0d2075 out=070000,000000/070000,200001 u=1/12->65/768
+  regulated {'dsic': 1833, 'positive': 64047, 'budget': 0, 'anonymous': 0}
+    first_positive t=0 profile=7f071d,ac0a00,430f08,9aaee9,564a29 i=2 lie=ccccf1 out=000029,000000/000019,000000 u=1/24->1/24
+    first_dsic t=49 profile=007ff0,0007f8,000006,0000f8,00ffff i=4 lie=000001 out=00000e,000000/000038,000003 u=1/8->49/384
+  residual {'dsic': 10140, 'positive': 0, 'budget': 0, 'anonymous': 0}
+    first_dsic t=8 profile=e6775c,7d7204,3a659f,e72e62,17f683 i=2 lie=080510 out=000007,0002a8/000016,000329 u=49/384->33/256
+  pivotal {'dsic': 9349, 'positive': 37867, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=001e00,0001fe,7e0000,7ffffe,003fe0 i=4 lie=69b36c out=00000e,000220/00000e,000000 u=1/384->0
+    first_dsic t=35 profile=000440,000660,0007e0,000a20,000de0 i=2 lie=0f1ee2 out=0000e0,000600/0000e0,000702 u=49/384->33/256
+  thresholds {'dsic': 14009, 'positive': 20632, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=001e00,0001fe,7e0000,7ffffe,003fe0 i=4 lie=69b36c out=0000ee,004000/00002e,004000 u=1/8->1/24
+    first_dsic t=8 profile=e6775c,7d7204,3a659f,e72e62,17f683 i=2 lie=080510 out=002607,008020/003616,000029 u=5/24->27/128
+  multiplicity {'dsic': 0, 'positive': 55900, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=001e00,0001fe,7e0000,7ffffe,003fe0 i=4 lie=69b36c out=0000e0,000000/00002c,000000 u=1/8->1/24
+  charged {'dsic': 10088, 'positive': 20743, 'budget': 0, 'anonymous': 0}
+    first_positive t=1 profile=001e00,0001fe,7e0000,7ffffe,003fe0 i=4 lie=69b36c out=0000e0,000000/00002c,000000 u=1/8->1/24
+    first_dsic t=3 profile=2a0000,7d0000,4d0000,5e0000,180000 i=1 lie=0d2075 out=1c0000,000000/2f0000,000000 u=1/8->1/6
+  buffered {'dsic': 0, 'positive': 37913, 'budget': 0, 'anonymous': 0}
+    first_positive t=0 profile=7f071d,ac0a00,430f08,9aaee9,564a29 i=2 lie=ccccf1 out=000729,000000/0000f9,000000 u=1/6->1/24
+  bands {'dsic': 0, 'positive': 14374, 'budget': 0, 'anonymous': 4971}
+    first_anonymous t=0 profile=7f071d,ac0a00,430f08,9aaee9,564a29 i=2 lie=ccccf1 out=5ace7d,000000/5ace7d,000000 u=1/4->1/4
+    first_positive t=4 profile=0000c0,204000,801000,100008,002080 i=4 lie=c65c62 out=39d677,000000/c9d677,000000 u=0->0
+  grid_control {'dsic': 0, 'positive': 0, 'budget': 0, 'anonymous': 0}
+witness n=3 global profile=00003f,00003f,000040 i=0 lie=000007 u=1/8->97/768
+witness n=3 regulated profile=000047,000007,000007 i=0 lie=000040 u=1/8->97/768
+witness n=3 residual profile=00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=3 pivotal profile=00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=3 thresholds profile=00003f,00003f,00003f i=0 lie=000038 u=1/8->1/4
+witness n=3 charged profile=00003f,000038,000007 i=0 lie=000038 u=1/8->1/4
+shared_suffix n=3 global true_payoff=0
+shared_suffix n=3 regulated true_payoff=0
+shared_suffix n=3 residual true_payoff=1/768
+shared_suffix n=3 pivotal true_payoff=0
+shared_suffix n=3 thresholds true_payoff=0
+shared_suffix n=3 multiplicity true_payoff=0
+shared_suffix n=3 charged true_payoff=0
+shared_suffix n=3 buffered true_payoff=1/8
+shared_suffix n=3 bands true_payoff=1/8
+shared_suffix n=3 grid_control true_payoff=1/256
+witness n=4 global profile=00003f,00003f,000040,000040 i=0 lie=000007 u=1/8->97/768
+witness n=4 regulated profile=000047,000007,000007,000007 i=0 lie=000040 u=1/8->97/768
+witness n=4 residual profile=00003f,00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=4 pivotal profile=00003f,00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=4 thresholds profile=00003f,00003f,00003f,00003f i=0 lie=000038 u=1/8->1/4
+witness n=4 charged profile=00003f,000038,000007,000007 i=0 lie=000038 u=1/8->1/4
+shared_suffix n=4 global true_payoff=0
+shared_suffix n=4 regulated true_payoff=0
+shared_suffix n=4 residual true_payoff=1/768
+shared_suffix n=4 pivotal true_payoff=0
+shared_suffix n=4 thresholds true_payoff=0
+shared_suffix n=4 multiplicity true_payoff=0
+shared_suffix n=4 charged true_payoff=0
+shared_suffix n=4 buffered true_payoff=1/8
+shared_suffix n=4 bands true_payoff=1/8
+shared_suffix n=4 grid_control true_payoff=1/256
+witness n=5 global profile=00003f,00003f,000040,000040,000040 i=0 lie=000007 u=1/8->97/768
+witness n=5 regulated profile=000047,000007,000007,000007,000007 i=0 lie=000040 u=1/8->97/768
+witness n=5 residual profile=00003f,00003f,00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=5 pivotal profile=00003f,00003f,00003f,00003f,00003f i=0 lie=000037 u=97/768->49/384
+witness n=5 thresholds profile=00003f,00003f,00003f,00003f,00003f i=0 lie=000038 u=1/8->1/4
+witness n=5 charged profile=00003f,000038,000007,000007,000007 i=0 lie=000038 u=1/8->1/4
+shared_suffix n=5 global true_payoff=0
+shared_suffix n=5 regulated true_payoff=0
+shared_suffix n=5 residual true_payoff=1/768
+shared_suffix n=5 pivotal true_payoff=0
+shared_suffix n=5 thresholds true_payoff=0
+shared_suffix n=5 multiplicity true_payoff=0
+shared_suffix n=5 charged true_payoff=0
+shared_suffix n=5 buffered true_payoff=1/8
+shared_suffix n=5 bands true_payoff=1/8
+shared_suffix n=5 grid_control true_payoff=1/256
+indivisible m=3 n=3 cap=2 singleton_profile feasible=[]
+indivisible m=4 n=3 cap=2 singleton_profile feasible=[]
+cuttable m=4 n=3 eps=3/4 profiles=3375 dsic_checks=151875 violations=0
+indivisible m=4 n=3 cap=3 profiles_in_certificate=27 edges=60 feasible=False
+branch (1, 4, 11) on [7, 13]
+  contradiction (2, 7, 8):[11] (2, 7, 11):[7]
+  contradiction (2, 7, 8):[11] (2, 7, 11):[7]
+full_SAT m=3 n=2 cap=2 profiles=28 feasible=True
+full_SAT m=4 n=2 cap=2 profiles=120 feasible=False
+full_SAT m=4 n=2 cap=3 profiles=120 feasible=True
+full_SAT m=4 n=3 cap=3 profiles=680 feasible=False
+full_SAT m=5 n=3 cap=4 profiles=5456 feasible=False

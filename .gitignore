@@ -1,0 +1,7 @@
+.codex-tasks/
+__pycache__/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
